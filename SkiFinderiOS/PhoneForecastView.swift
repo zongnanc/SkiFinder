@@ -48,7 +48,7 @@ struct PhoneForecastView: View {
         .navigationTitle(resort.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if resort.isIkon { ToolbarItem(placement: .topBarTrailing) { IkonBadge() } }
+            if resort.isIkon || resort.isEpic { ToolbarItem(placement: .topBarTrailing) { PassBadges(resort: resort) } }
         }
         .task { await forecasts.load(resort) }
         .refreshable { await forecasts.load(resort) }

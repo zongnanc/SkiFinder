@@ -4,11 +4,11 @@ struct WatchContentView: View {
     @EnvironmentObject private var locator: LocationManager
     @EnvironmentObject private var forecasts: ForecastStore
     @AppStorage("distanceUnit") private var unit: DistanceUnit = .miles
-    @AppStorage("ikonOnly") private var ikonOnly = false
+    @AppStorage("passFilter") private var pass: PassFilter = .all
     @State private var resorts: [Resort] = ResortStore.load()
 
     private var nearest: [RankedResort] {
-        RankedResort.nearest(to: locator.location, in: resorts, ikonOnly: ikonOnly, count: 8)
+        RankedResort.nearest(to: locator.location, in: resorts, pass: pass, count: 8)
     }
 
     var body: some View {
@@ -26,7 +26,9 @@ struct WatchContentView: View {
                     ProgressView("Locating…")
                 } else {
                     List {
-                        Toggle(isOn: $ikonOnly) { IkonBadge() }
+                        Picker("Pass", selection: $pass) {
+                            ForEach(PassFilter.allCases) { Text($0.title).tag($0) }
+                        }
                         ForEach(nearest) { item in
                             NavigationLink(value: item.resort) {
                                 WatchResortRow(item: item, unit: unit, days: forecasts.days(for: item.resort))
@@ -53,7 +55,7 @@ struct WatchResortRow: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 4) {
                 Text(item.resort.name).font(.headline).lineLimit(2)
-                if item.resort.isIkon { IkonBadge() }
+                PassBadges(resort: item.resort)
             }
             HStack {
                 Text(unit.format(meters: item.meters)).foregroundStyle(.secondary)

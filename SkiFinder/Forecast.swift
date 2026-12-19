@@ -219,6 +219,30 @@ struct IkonBadge: View {
     }
 }
 
+struct EpicBadge: View {
+    var body: some View {
+        Text("EPIC")
+            .font(.system(size: 10, weight: .heavy, design: .rounded))
+            .tracking(1)
+            .padding(.horizontal, 6).padding(.vertical, 2)
+            .background(Color(red: 0.13, green: 0.13, blue: 0.16), in: RoundedRectangle(cornerRadius: 4))
+            .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.white.opacity(0.35), lineWidth: 0.5))
+            .foregroundStyle(.white)
+            .help("On the Epic Pass (2026/27)")
+    }
+}
+
+/// IKON and/or EPIC badges for a resort.
+struct PassBadges: View {
+    let resort: Resort
+    var body: some View {
+        HStack(spacing: 3) {
+            if resort.isIkon { IkonBadge() }
+            if resort.isEpic { EpicBadge() }
+        }
+    }
+}
+
 /// Keeps forecasts in memory so the list can show a strip for each resort without refetching.
 @MainActor
 final class ForecastStore: ObservableObject {

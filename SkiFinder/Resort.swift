@@ -10,8 +10,11 @@ struct Resort: Identifiable, Codable, Hashable {
     let longitude: Double
     /// True when the resort is on the Ikon Pass. Optional so older lists still load.
     var ikon: Bool? = nil
+    /// True when the resort is on the Epic Pass.
+    var epic: Bool? = nil
 
     var isIkon: Bool { ikon ?? false }
+    var isEpic: Bool { epic ?? false }
 
     var id: String { "\(name)|\(latitude)|\(longitude)" }
     var location: CLLocation { CLLocation(latitude: latitude, longitude: longitude) }
@@ -104,15 +107,27 @@ struct RankedResort: Identifiable {
     let meters: Double
     var id: String { resort.id }
 
-    static func nearest(to here: CLLocation?, in resorts: [Resort], ikonOnly: Bool, count: Int) -> [RankedResort] {
+    static func nearest(to here: CLLocation?, in resorts: [Resort], pass: PassFilter, count: Int) -> [RankedResort] {
         guard let here else { return [] }
         let sorted = resorts
-            .filter { !ikonOnly || $0.isIkon }
+            .filter { pass.includes($0) }
             .map { (resort: $0, meters: here.distance(from: $0.location)) }
             .sorted { $0.meters < $1.meters }
             .prefix(count)
         return sorted.enumerated().map { index, item in
             RankedResort(rank: index + 1, resort: item.resort, meters: item.meters)
         }
+    }
+}
+
+/// Which resorts to list: all of them, or only one season pass.
+enum PassFilter: String, CaseIterable, Identifiable {
+    case all, ikon, epic
+    var id: String { rawValue }
+    var title: String {
+        switch self { case .all: "All"; case .ikon: "Ikon"; case .epic: "Epic" }
+    }
+    func includes(_ r: Resort) -> Bool {
+        switch self { case .all: true; case .ikon: r.isIkon; case .epic: r.isEpic }
     }
 }

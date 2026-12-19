@@ -91,8 +91,7 @@ struct Provider: TimelineProvider {
         guard let here = await locator.current() else {
             return SkiEntry(date: .now, resorts: [], message: "Open SkiFinder once and allow location.")
         }
-        let ikonOnly = false
-        let nearest = RankedResort.nearest(to: here, in: ResortStore.load(), ikonOnly: ikonOnly, count: 5)
+        let nearest = RankedResort.nearest(to: here, in: ResortStore.load(), pass: .all, count: 5)
         let results = await withTaskGroup(of: WidgetResort?.self) { group in
             for item in nearest {
                 group.addTask {
@@ -162,6 +161,14 @@ struct SkiWidgetView: View {
         }
     }
 
+    private func miniBadge(_ text: String, _ color: Color) -> some View {
+        Text(text)
+            .font(.system(size: 7, weight: .heavy))
+            .padding(.horizontal, 3).padding(.vertical, 1)
+            .background(color, in: RoundedRectangle(cornerRadius: 2))
+            .foregroundStyle(.white)
+    }
+
     private var cellWidth: CGFloat { family == .systemLarge ? 26 : 22 }
 
     private func row(_ r: WidgetResort) -> some View {
@@ -171,13 +178,8 @@ struct SkiWidgetView: View {
                     Text(r.resort.name)
                         .font(.system(size: family == .systemLarge ? 13 : 11, weight: .semibold))
                         .lineLimit(1)
-                    if r.resort.isIkon {
-                        Text("IKON")
-                            .font(.system(size: 7, weight: .heavy))
-                            .padding(.horizontal, 3).padding(.vertical, 1)
-                            .background(Color(red: 0, green: 0.2, blue: 0.4), in: RoundedRectangle(cornerRadius: 2))
-                            .foregroundStyle(.white)
-                    }
+                    if r.resort.isIkon { miniBadge("IKON", Color(red: 0, green: 0.2, blue: 0.4)) }
+                    if r.resort.isEpic { miniBadge("EPIC", Color(red: 0.13, green: 0.13, blue: 0.16)) }
                 }
                 if family == .systemLarge {
                     Text((imperial ? DistanceUnit.miles : .kilometers).format(meters: r.meters))

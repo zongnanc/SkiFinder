@@ -14,7 +14,7 @@ struct ForecastView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 8) {
                         Text(resort.name).font(.title2.bold())
-                        if resort.isIkon { IkonBadge() }
+                        PassBadges(resort: resort)
                     }
                     Text("14-day mountain forecast · \(resort.region), \(resort.country)")
                         .font(.callout).foregroundStyle(.secondary)

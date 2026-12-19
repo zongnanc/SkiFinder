@@ -5,12 +5,12 @@ struct MenuBarPanel: View {
     @EnvironmentObject private var locator: LocationManager
     @EnvironmentObject private var forecasts: ForecastStore
     @AppStorage("distanceUnit") private var unit: DistanceUnit = .miles
-    @AppStorage("ikonOnly") private var ikonOnly = false
+    @AppStorage("passFilter") private var pass: PassFilter = .all
     @Environment(\.openWindow) private var openWindow
     @State private var resorts: [Resort] = ResortStore.load()
 
     private var nearest: [RankedResort] {
-        RankedResort.nearest(to: locator.location, in: resorts, ikonOnly: ikonOnly, count: 8)
+        RankedResort.nearest(to: locator.location, in: resorts, pass: pass, count: 8)
     }
 
     var body: some View {
@@ -19,9 +19,14 @@ struct MenuBarPanel: View {
                 Image(systemName: "mountain.2.fill").foregroundStyle(.blue)
                 Text("Nearest Ski Resorts").font(.headline)
                 Spacer()
-                Toggle(isOn: $ikonOnly) { IkonBadge() }
-                    .toggleStyle(.checkbox)
-                    .help("Show only Ikon Pass resorts")
+                Picker("Pass", selection: $pass) {
+                    ForEach(PassFilter.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .controlSize(.small)
+                .labelsHidden()
+                .fixedSize()
+                .help("Show all resorts, or only Ikon or Epic Pass resorts")
                 Button {
                     locator.requestLocation()
                 } label: {
@@ -82,7 +87,7 @@ struct MenuBarPanel: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 5) {
                     Text(item.resort.name).font(.callout.weight(.semibold)).lineLimit(1)
-                    if item.resort.isIkon { IkonBadge() }
+                    PassBadges(resort: item.resort)
                 }
                 Text(unit.format(meters: item.meters)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
             }

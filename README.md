@@ -5,7 +5,7 @@
 <h1 align="center">SkiFinder</h1>
 
 <p align="center">
-  Find the ski resorts closest to you, see which ones are on the Ikon Pass,<br>
+  Find the ski resorts closest to you, see which ones are on the Ikon or Epic Pass,<br>
   and check 14 days of snow before you drive.<br>
   Native SwiftUI app for <b>macOS</b>, <b>iPhone</b>, <b>Apple Watch</b> and a <b>Home Screen widget</b>.
 </p>
@@ -17,7 +17,7 @@
 ## Features
 
 - **Nearest resorts first.** Uses your location to rank 431 ski resorts by distance (413 in the US and Canada, plus a few worldwide).
-- **IKON badge.** Resorts on the 2026/27 Ikon Pass are marked, and one switch hides everything else.
+- **IKON and EPIC badges.** Resorts on the 2026/27 Ikon Pass and Epic Pass are marked. A filter shows all resorts, or only Ikon or only Epic ones.
 - **14-day snow forecast.** Every row shows each day's weather and new snow. Open a resort for temperature, chance of precipitation, wind, gusts and base depth.
 - **Snow quality colors.** All the apps use the same scale: 🟣 Powder (6"+ fresh), 🟢 Good, 🟠 Fair, 🔴 Thin base.
 - **Menu bar panel (Mac).** Click the mountain icon at the top of the screen for your 8 nearest resorts, without opening a window.
@@ -29,9 +29,9 @@
 
 ## Screenshots
 
-| iPhone | Forecast | Widget | Watch |
-|:---:|:---:|:---:|:---:|
-| <img src="screenshots/iphone-list-quality.png" width="200"> | <img src="screenshots/iphone-forecast.png" width="200"> | <img src="screenshots/iphone-widget-quality.png" width="200"> | <img src="screenshots/watch-list.png" width="170"> |
+| iPhone | Epic filter | Forecast | Widget | Watch |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="screenshots/iphone-list-quality.png" width="170"> | <img src="screenshots/iphone-epic.png" width="170"> | <img src="screenshots/iphone-forecast.png" width="170"> | <img src="screenshots/iphone-widget-quality.png" width="170"> | <img src="screenshots/watch-list.png" width="150"> |
 
 | Mac menu bar panel | Mac forecast window |
 |:---:|:---:|
@@ -68,8 +68,10 @@ xcodebuild -project SkiFinder.xcodeproj -scheme SkiFinder -configuration Debug \
 ## Data and credits
 
 - **Resorts:** from [OpenSkiMap](https://openskimap.org), © OpenStreetMap contributors (ODbL). `tools/filter_resorts.py` keeps only public areas that have a chairlift or gondola and at least 100 m of vertical, and it merges areas that belong to one resort. You can load your own list in the Mac app with **Import List…**.
-- **Ikon Pass list:** taken from ikonpass.com (2026/27 season) by `tools/tag_ikon.py`. Check with Ikon before you plan a trip.
+- **Ikon Pass list:** taken from ikonpass.com (2026/27 season) by `tools/tag_ikon.py`.
+- **Epic Pass list:** the 2026/27 North American roster as listed by [ZRankings](https://www.zrankings.com/epic-pass) (checked against epicpass.com), plus Vail-owned Perisher, set by `tools/tag_epic.py`. Some Canadian Epic resorts are limited to 7 days, and overseas partner resorts aren't marked yet.
+- Check pass access, limits and blackout dates with Ikon or Epic before you plan a trip.
 - **Weather:** [Open-Meteo](https://open-meteo.com) (CC BY 4.0), free with no API key. Snow depth is a model estimate near the base, so it can differ from what the resort reports. Days 8 to 14 are much less certain.
 - Distances are straight-line, not driving distance.
 
-SkiFinder isn't affiliated with Ikon Pass, Alterra Mountain Company or any resort.
+SkiFinder isn't affiliated with Ikon Pass, Alterra Mountain Company, Epic Pass, Vail Resorts or any resort.

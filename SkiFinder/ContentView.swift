@@ -12,11 +12,11 @@ struct ContentView: View {
     @State private var showImporter = false
     @State private var importError: String?
     @State private var forecastResort: Resort?
-    @AppStorage("ikonOnly") private var ikonOnly = false
+    @AppStorage("passFilter") private var pass: PassFilter = .all
     @Environment(\.openURL) private var openURL
 
     private var nearest: [RankedResort] {
-        RankedResort.nearest(to: locator.location, in: resorts, ikonOnly: ikonOnly, count: resultCount)
+        RankedResort.nearest(to: locator.location, in: resorts, pass: pass, count: resultCount)
     }
 
     var body: some View {
@@ -58,9 +58,13 @@ struct ContentView: View {
             }
             Spacer()
             QualityLegend(fontSize: 10)
-            Toggle(isOn: $ikonOnly) { IkonBadge() }
-                .toggleStyle(.checkbox)
-                .help("Show only Ikon Pass resorts")
+            Picker("Pass", selection: $pass) {
+                ForEach(PassFilter.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .fixedSize()
+            .help("Show all resorts, or only Ikon or Epic Pass resorts")
             Picker("Units", selection: $unit) {
                 ForEach(DistanceUnit.allCases) { Text($0.rawValue).tag($0) }
             }
@@ -167,7 +171,7 @@ struct ResortRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(resort.name).font(.headline)
-                    if resort.isIkon { IkonBadge() }
+                    PassBadges(resort: resort)
                 }
                 Text("\(resort.region), \(resort.country)").font(.subheadline).foregroundStyle(.secondary)
             }

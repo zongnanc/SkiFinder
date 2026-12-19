@@ -5,14 +5,14 @@ struct PhoneContentView: View {
     @EnvironmentObject private var locator: LocationManager
     @EnvironmentObject private var forecasts: ForecastStore
     @AppStorage("distanceUnit") private var unit: DistanceUnit = .miles
-    @AppStorage("ikonOnly") private var ikonOnly = false
+    @AppStorage("passFilter") private var pass: PassFilter = .all
     @AppStorage("resultCount") private var resultCount = 15
     @AppStorage("mapsApp") private var mapsApp: MapsApp = .apple
     @State private var resorts: [Resort] = ResortStore.load()
     @Environment(\.openURL) private var openURL
 
     private var nearest: [RankedResort] {
-        RankedResort.nearest(to: locator.location, in: resorts, ikonOnly: ikonOnly, count: resultCount)
+        RankedResort.nearest(to: locator.location, in: resorts, pass: pass, count: resultCount)
     }
 
     var body: some View {
@@ -76,12 +76,18 @@ struct PhoneContentView: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
-            Button {
-                ikonOnly.toggle()
+            Menu {
+                Picker("Pass", selection: $pass) {
+                    ForEach(PassFilter.allCases) { Text($0 == .all ? "All resorts" : "\($0.title) Pass only").tag($0) }
+                }
             } label: {
-                IkonBadge().opacity(ikonOnly ? 1 : 0.35)
+                switch pass {
+                case .all: Label("All passes", systemImage: "ticket").labelStyle(.titleAndIcon).font(.subheadline.weight(.semibold))
+                case .ikon: IkonBadge()
+                case .epic: EpicBadge()
+                }
             }
-            .accessibilityLabel(ikonOnly ? "Showing Ikon resorts only" : "Show Ikon resorts only")
+            .accessibilityLabel("Filter by ski pass")
         }
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
@@ -130,7 +136,7 @@ struct PhoneResortRow: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline) {
                 Text(item.resort.name).font(.headline).lineLimit(1)
-                if item.resort.isIkon { IkonBadge() }
+                PassBadges(resort: item.resort)
                 Spacer()
                 Text(unit.format(meters: item.meters))
                     .font(.subheadline.monospacedDigit())
