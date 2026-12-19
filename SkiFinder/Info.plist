@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSLocationUsageDescription</key>
+	<string>SkiFinder uses your location to list the ski resorts closest to you.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>SkiFinder uses your location to list the ski resorts closest to you.</string>
+</dict>
+</plist>

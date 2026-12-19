@@ -1,0 +1,758 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000101 /* SkiFinderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000201 /* SkiFinderApp.swift */; };
+		A10000000000000000000102 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000202 /* ContentView.swift */; };
+		A10000000000000000000103 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000203 /* LocationManager.swift */; };
+		A10000000000000000000104 /* Resort.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000204 /* Resort.swift */; };
+		A10000000000000000000105 /* resorts.json in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000205 /* resorts.json */; };
+		A10000000000000000000109 /* Forecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000209 /* Forecast.swift */; };
+		A1000000000000000000010A /* MenuBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000020A /* MenuBarPanel.swift */; };
+		A1000000000000000000010B /* MacForecastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000020B /* MacForecastView.swift */; };
+		B10000000000000000000101 /* SkiFinderiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000201 /* SkiFinderiOSApp.swift */; };
+		B10000000000000000000102 /* PhoneContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000202 /* PhoneContentView.swift */; };
+		B10000000000000000000103 /* PhoneForecastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000203 /* PhoneForecastView.swift */; };
+		B10000000000000000000104 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000203 /* LocationManager.swift */; };
+		B10000000000000000000105 /* Resort.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000204 /* Resort.swift */; };
+		B10000000000000000000106 /* Forecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000209 /* Forecast.swift */; };
+		B10000000000000000000107 /* resorts.json in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000205 /* resorts.json */; };
+		B10000000000000000000108 /* SkiFinderWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C10000000000000000000200 /* SkiFinderWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C10000000000000000000101 /* SkiFinderWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000201 /* SkiFinderWatchApp.swift */; };
+		C10000000000000000000102 /* WatchContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000202 /* WatchContentView.swift */; };
+		C10000000000000000000104 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000203 /* LocationManager.swift */; };
+		C10000000000000000000105 /* Resort.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000204 /* Resort.swift */; };
+		C10000000000000000000106 /* Forecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000209 /* Forecast.swift */; };
+		C10000000000000000000107 /* resorts.json in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000205 /* resorts.json */; };
+		D10000000000000000000101 /* SkiFinderWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000201 /* SkiFinderWidget.swift */; };
+		D10000000000000000000105 /* Resort.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000204 /* Resort.swift */; };
+		D10000000000000000000106 /* Forecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000209 /* Forecast.swift */; };
+		D10000000000000000000107 /* resorts.json in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000205 /* resorts.json */; };
+		B10000000000000000000109 /* SkiFinderWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D10000000000000000000200 /* SkiFinderWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1000000000000000000010C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000020C /* Assets.xcassets */; };
+		B1000000000000000000010A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000020C /* Assets.xcassets */; };
+		C1000000000000000000010A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000020C /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B10000000000000000000901 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C10000000000000000000501;
+			remoteInfo = SkiFinderWatch;
+		};
+		B10000000000000000000903 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D10000000000000000000501;
+			remoteInfo = SkiFinderWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B10000000000000000000603 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				B10000000000000000000108 /* SkiFinderWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000604 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B10000000000000000000109 /* SkiFinderWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000200 /* SkiFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SkiFinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000201 /* SkiFinderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkiFinderApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000202 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A10000000000000000000203 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		A10000000000000000000204 /* Resort.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Resort.swift; sourceTree = "<group>"; };
+		A10000000000000000000205 /* resorts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = resorts.json; sourceTree = "<group>"; };
+		A10000000000000000000206 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000207 /* SkiFinder.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SkiFinder.entitlements; sourceTree = "<group>"; };
+		A10000000000000000000209 /* Forecast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Forecast.swift; sourceTree = "<group>"; };
+		A1000000000000000000020A /* MenuBarPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPanel.swift; sourceTree = "<group>"; };
+		A1000000000000000000020B /* MacForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacForecastView.swift; sourceTree = "<group>"; };
+		B10000000000000000000200 /* SkiFinderiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SkiFinderiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000201 /* SkiFinderiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkiFinderiOSApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000202 /* PhoneContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneContentView.swift; sourceTree = "<group>"; };
+		B10000000000000000000203 /* PhoneForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneForecastView.swift; sourceTree = "<group>"; };
+		C10000000000000000000200 /* SkiFinderWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SkiFinderWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C10000000000000000000201 /* SkiFinderWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkiFinderWatchApp.swift; sourceTree = "<group>"; };
+		C10000000000000000000202 /* WatchContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchContentView.swift; sourceTree = "<group>"; };
+		D10000000000000000000200 /* SkiFinderWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SkiFinderWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D10000000000000000000201 /* SkiFinderWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkiFinderWidget.swift; sourceTree = "<group>"; };
+		D10000000000000000000202 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1000000000000000000020C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000000000000000000301 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000301 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000301 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000000000000000000301 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000401 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000402 /* SkiFinder */,
+				B10000000000000000000402 /* SkiFinderiOS */,
+				C10000000000000000000402 /* SkiFinderWatch */,
+				D10000000000000000000402 /* SkiFinderWidget */,
+				A10000000000000000000403 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000402 /* SkiFinder */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000201 /* SkiFinderApp.swift */,
+				A10000000000000000000202 /* ContentView.swift */,
+				A10000000000000000000203 /* LocationManager.swift */,
+				A10000000000000000000204 /* Resort.swift */,
+				A10000000000000000000209 /* Forecast.swift */,
+				A1000000000000000000020A /* MenuBarPanel.swift */,
+				A1000000000000000000020B /* MacForecastView.swift */,
+				A10000000000000000000205 /* resorts.json */,
+				A1000000000000000000020C /* Assets.xcassets */,
+				A10000000000000000000206 /* Info.plist */,
+				A10000000000000000000207 /* SkiFinder.entitlements */,
+			);
+			path = SkiFinder;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000403 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000200 /* SkiFinder.app */,
+				B10000000000000000000200 /* SkiFinderiOS.app */,
+				C10000000000000000000200 /* SkiFinderWatch.app */,
+				D10000000000000000000200 /* SkiFinderWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000402 /* SkiFinderiOS */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000201 /* SkiFinderiOSApp.swift */,
+				B10000000000000000000202 /* PhoneContentView.swift */,
+				B10000000000000000000203 /* PhoneForecastView.swift */,
+			);
+			path = SkiFinderiOS;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000402 /* SkiFinderWatch */ = {
+			isa = PBXGroup;
+			children = (
+				C10000000000000000000201 /* SkiFinderWatchApp.swift */,
+				C10000000000000000000202 /* WatchContentView.swift */,
+			);
+			path = SkiFinderWatch;
+			sourceTree = "<group>";
+		};
+		D10000000000000000000402 /* SkiFinderWidget */ = {
+			isa = PBXGroup;
+			children = (
+				D10000000000000000000201 /* SkiFinderWidget.swift */,
+				D10000000000000000000202 /* Info.plist */,
+			);
+			path = SkiFinderWidget;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000501 /* SkiFinder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000802 /* Build configuration list for PBXNativeTarget "SkiFinder" */;
+			buildPhases = (
+				A10000000000000000000601 /* Sources */,
+				A10000000000000000000301 /* Frameworks */,
+				A10000000000000000000602 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SkiFinder;
+			productName = SkiFinder;
+			productReference = A10000000000000000000200 /* SkiFinder.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B10000000000000000000501 /* SkiFinderiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000802 /* Build configuration list for PBXNativeTarget "SkiFinderiOS" */;
+			buildPhases = (
+				B10000000000000000000601 /* Sources */,
+				B10000000000000000000301 /* Frameworks */,
+				B10000000000000000000602 /* Resources */,
+				B10000000000000000000603 /* Embed Watch Content */,
+				B10000000000000000000604 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B10000000000000000000902 /* PBXTargetDependency */,
+				B10000000000000000000904 /* PBXTargetDependency */,
+			);
+			name = SkiFinderiOS;
+			productName = SkiFinderiOS;
+			productReference = B10000000000000000000200 /* SkiFinderiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C10000000000000000000501 /* SkiFinderWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C10000000000000000000802 /* Build configuration list for PBXNativeTarget "SkiFinderWatch" */;
+			buildPhases = (
+				C10000000000000000000601 /* Sources */,
+				C10000000000000000000301 /* Frameworks */,
+				C10000000000000000000602 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SkiFinderWatch;
+			productName = SkiFinderWatch;
+			productReference = C10000000000000000000200 /* SkiFinderWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D10000000000000000000501 /* SkiFinderWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D10000000000000000000802 /* Build configuration list for PBXNativeTarget "SkiFinderWidget" */;
+			buildPhases = (
+				D10000000000000000000601 /* Sources */,
+				D10000000000000000000301 /* Frameworks */,
+				D10000000000000000000602 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SkiFinderWidget;
+			productName = SkiFinderWidget;
+			productReference = D10000000000000000000200 /* SkiFinderWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A10000000000000000000501 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					B10000000000000000000501 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					C10000000000000000000501 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					D10000000000000000000501 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = A10000000000000000000801 /* Build configuration list for PBXProject "SkiFinder" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000000000000000000401;
+			productRefGroup = A10000000000000000000403 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000501 /* SkiFinder */,
+				B10000000000000000000501 /* SkiFinderiOS */,
+				C10000000000000000000501 /* SkiFinderWatch */,
+				D10000000000000000000501 /* SkiFinderWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000000000000000000602 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000105 /* resorts.json in Resources */,
+				A1000000000000000000010C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000602 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000107 /* resorts.json in Resources */,
+				B1000000000000000000010A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000602 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000107 /* resorts.json in Resources */,
+				C1000000000000000000010A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000000000000000000602 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D10000000000000000000107 /* resorts.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000601 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000101 /* SkiFinderApp.swift in Sources */,
+				A10000000000000000000102 /* ContentView.swift in Sources */,
+				A10000000000000000000103 /* LocationManager.swift in Sources */,
+				A10000000000000000000104 /* Resort.swift in Sources */,
+				A10000000000000000000109 /* Forecast.swift in Sources */,
+				A1000000000000000000010A /* MenuBarPanel.swift in Sources */,
+				A1000000000000000000010B /* MacForecastView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000601 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000101 /* SkiFinderiOSApp.swift in Sources */,
+				B10000000000000000000102 /* PhoneContentView.swift in Sources */,
+				B10000000000000000000103 /* PhoneForecastView.swift in Sources */,
+				B10000000000000000000104 /* LocationManager.swift in Sources */,
+				B10000000000000000000105 /* Resort.swift in Sources */,
+				B10000000000000000000106 /* Forecast.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000601 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000101 /* SkiFinderWatchApp.swift in Sources */,
+				C10000000000000000000102 /* WatchContentView.swift in Sources */,
+				C10000000000000000000104 /* LocationManager.swift in Sources */,
+				C10000000000000000000105 /* Resort.swift in Sources */,
+				C10000000000000000000106 /* Forecast.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000000000000000000601 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D10000000000000000000101 /* SkiFinderWidget.swift in Sources */,
+				D10000000000000000000105 /* Resort.swift in Sources */,
+				D10000000000000000000106 /* Forecast.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B10000000000000000000902 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C10000000000000000000501 /* SkiFinderWatch */;
+			targetProxy = B10000000000000000000901 /* PBXContainerItemProxy */;
+		};
+		B10000000000000000000904 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D10000000000000000000501 /* SkiFinderWidget */;
+			targetProxy = B10000000000000000000903 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A10000000000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A10000000000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A10000000000000000000703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SkiFinder/SkiFinder.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SkiFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.SkiFinder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A10000000000000000000704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SkiFinder/SkiFinder.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SkiFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.SkiFinder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B10000000000000000000703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P64NQV5Q7M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkiFinder uses your location to list the ski resorts closest to you.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.p64nqv5q7m.SkiFinder.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B10000000000000000000704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P64NQV5Q7M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkiFinder uses your location to list the ski resorts closest to you.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.p64nqv5q7m.SkiFinder.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C10000000000000000000703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P64NQV5Q7M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkiFinder uses your location to list the ski resorts closest to you.";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.p64nqv5q7m.SkiFinder.ios;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.p64nqv5q7m.SkiFinder.ios.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		C10000000000000000000704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P64NQV5Q7M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkiFinder uses your location to list the ski resorts closest to you.";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.p64nqv5q7m.SkiFinder.ios;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.p64nqv5q7m.SkiFinder.ios.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		D10000000000000000000703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P64NQV5Q7M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SkiFinderWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkiFinder uses your location to list the ski resorts closest to you.";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.p64nqv5q7m.SkiFinder.ios.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D10000000000000000000704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P64NQV5Q7M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SkiFinderWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkiFinder uses your location to list the ski resorts closest to you.";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.p64nqv5q7m.SkiFinder.ios.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000000000000000000801 /* Build configuration list for PBXProject "SkiFinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000701 /* Debug */,
+				A10000000000000000000702 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000802 /* Build configuration list for PBXNativeTarget "SkiFinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000703 /* Debug */,
+				A10000000000000000000704 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000000000000000000802 /* Build configuration list for PBXNativeTarget "SkiFinderiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000703 /* Debug */,
+				B10000000000000000000704 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C10000000000000000000802 /* Build configuration list for PBXNativeTarget "SkiFinderWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C10000000000000000000703 /* Debug */,
+				C10000000000000000000704 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D10000000000000000000802 /* Build configuration list for PBXNativeTarget "SkiFinderWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D10000000000000000000703 /* Debug */,
+				D10000000000000000000704 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A10000000000000000000001 /* Project object */;
+}
