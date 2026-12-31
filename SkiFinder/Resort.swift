@@ -104,8 +104,13 @@ enum DistanceUnit: String, CaseIterable, Identifiable {
 struct RankedResort: Identifiable {
     let rank: Int
     let resort: Resort
-    let meters: Double
+    /// Nil when the location isn't known yet (search still works without it).
+    let meters: Double?
     var id: String { resort.id }
+
+    func distanceText(_ unit: DistanceUnit) -> String {
+        meters.map { unit.format(meters: $0) } ?? "–"
+    }
 
     static func nearest(to here: CLLocation?, in resorts: [Resort], pass: PassFilter, count: Int) -> [RankedResort] {
         guard let here else { return [] }
@@ -117,6 +122,92 @@ struct RankedResort: Identifiable {
         return sorted.enumerated().map { index, item in
             RankedResort(rank: index + 1, resort: item.resort, meters: item.meters)
         }
+    }
+
+    /// Searches the whole list by name, region or country. Name matches come first,
+    /// then nearest first (or alphabetical while the location is unknown).
+    static func search(_ query: ResortQuery, near here: CLLocation?, in resorts: [Resort],
+                       pass: PassFilter, count: Int = .max) -> [RankedResort] {
+        let hits = resorts
+            .filter { pass.includes($0) }
+            .compactMap { resort in
+                query.match(resort).map { (resort: resort, match: $0, meters: here?.distance(from: resort.location)) }
+            }
+            .sorted { a, b in
+                if a.match != b.match { return a.match < b.match }
+                if let x = a.meters, let y = b.meters { return x < y }
+                return a.resort.name.localizedStandardCompare(b.resort.name) == .orderedAscending
+            }
+            .prefix(count)
+        return hits.enumerated().map { index, item in
+            RankedResort(rank: index + 1, resort: item.resort, meters: item.meters)
+        }
+    }
+}
+
+/// What someone typed in the search bar. Ignores case, accents and punctuation, so
+/// "kitzbuhel" finds Kitzbühel and "mount hood" finds Mt. Hood.
+struct ResortQuery {
+    enum Match: Int, Comparable {
+        case name, place
+        static func < (a: Match, b: Match) -> Bool { a.rawValue < b.rawValue }
+    }
+
+    private let words: [String]
+    private let joined: String
+
+    init(_ text: String) {
+        words = Self.words(in: text, splitApostrophes: false)
+        joined = words.joined()
+    }
+
+    var isEmpty: Bool { words.isEmpty }
+
+    func match(_ resort: Resort) -> Match? {
+        guard !isEmpty else { return nil }
+        let entry = Self.entry(for: resort)
+        if allWordsStart(in: entry.name) { return .name }
+        // "snow bird" finds Snowbird, and "bowl" finds Skibowl.
+        if joined.count >= 3, entry.joinedName.contains(joined) { return .name }
+        return allWordsStart(in: entry.name + entry.place) ? .place : nil
+    }
+
+    /// A resort's searchable words, kept so that typing stays fast.
+    private final class Entry {
+        let name: [String], joinedName: String, place: [String]
+        init(_ resort: Resort) {
+            name = ResortQuery.searchWords(for: resort.name)
+            joinedName = ResortQuery.words(in: resort.name, splitApostrophes: false).joined()
+            place = ResortQuery.searchWords(for: "\(resort.region) \(resort.country)")
+        }
+    }
+
+    private static let entries = NSCache<NSString, Entry>()
+
+    private static func entry(for resort: Resort) -> Entry {
+        let key = "\(resort.id)|\(resort.region)|\(resort.country)" as NSString
+        if let known = entries.object(forKey: key) { return known }
+        let new = Entry(resort)
+        entries.setObject(new, forKey: key)
+        return new
+    }
+
+    private func allWordsStart(in candidates: [String]) -> Bool {
+        words.allSatisfy { word in candidates.contains { $0.hasPrefix(word) } }
+    }
+
+    private static let sameMeaning = ["mt": "mount", "mount": "mt", "st": "saint", "saint": "st", "ste": "sainte"]
+
+    private static func searchWords(for text: String) -> [String] {
+        let base = words(in: text, splitApostrophes: false) + words(in: text, splitApostrophes: true)
+        return base + base.compactMap { sameMeaning[$0] }
+    }
+
+    private static func words(in text: String, splitApostrophes: Bool) -> [String] {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            .replacingOccurrences(of: "['’‘]", with: splitApostrophes ? " " : "", options: .regularExpression)
+            .split { !$0.isLetter && !$0.isNumber }
+            .map(String.init)
     }
 }
 

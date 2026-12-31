@@ -58,7 +58,7 @@ struct WatchResortRow: View {
                 PassBadges(resort: item.resort)
             }
             HStack {
-                Text(unit.format(meters: item.meters)).foregroundStyle(.secondary)
+                Text(item.distanceText(unit)).foregroundStyle(.secondary)
                 Spacer()
                 if let days, let today = days.first {
                     WeatherSymbol.image(for: today.weatherCode)

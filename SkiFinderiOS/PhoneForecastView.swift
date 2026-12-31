@@ -12,6 +12,11 @@ struct PhoneForecastView: View {
 
     var body: some View {
         List {
+            if let entry = TrailMaps.entry(for: resort) {
+                Section {
+                    NavigationLink(value: entry) { Label("Trail Map", systemImage: "figure.skiing.downhill").font(.headline) }
+                }
+            }
             if let days, !days.isEmpty {
                 Section {
                     let total = days.reduce(0) { $0 + $1.snowfallCm }

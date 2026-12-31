@@ -247,7 +247,7 @@ struct PassBadges: View {
 @MainActor
 final class ForecastStore: ObservableObject {
     @Published private(set) var forecasts: [String: [ForecastDay]] = [:]
-    private var inFlight: Set<String> = []
+    private var inFlight: [String: Task<[ForecastDay]?, Never>] = [:]
     private var fetchedAt: [String: Date] = [:]
 
     func days(for resort: Resort) -> [ForecastDay]? { forecasts[resort.id] }
@@ -255,10 +255,13 @@ final class ForecastStore: ObservableObject {
     func load(_ resort: Resort) async {
         let key = resort.id
         if let t = fetchedAt[key], Date().timeIntervalSince(t) < 30 * 60 { return }
-        guard !inFlight.contains(key) else { return }
-        inFlight.insert(key)
-        defer { inFlight.remove(key) }
-        if let days = try? await ForecastService.forecast(for: resort) {
+        guard inFlight[key] == nil else { return }
+        // Its own task, so a row that leaves the screen (say, while typing a search)
+        // doesn't cancel a download that another list is about to show.
+        let download = Task { try? await ForecastService.forecast(for: resort) }
+        inFlight[key] = download
+        defer { inFlight[key] = nil }
+        if let days = await download.value {
             forecasts[key] = days
             fetchedAt[key] = Date()
         }

@@ -9,8 +9,14 @@ struct MenuBarPanel: View {
     @Environment(\.openWindow) private var openWindow
     @State private var resorts: [Resort] = ResortStore.load()
 
-    private var nearest: [RankedResort] {
-        RankedResort.nearest(to: locator.location, in: resorts, pass: pass, count: 8)
+    @State private var searchText = ""
+
+    private var isSearching: Bool { !ResortQuery(searchText).isEmpty }
+
+    private var shown: [RankedResort] {
+        isSearching
+            ? RankedResort.search(ResortQuery(searchText), near: locator.location, in: resorts, pass: pass, count: 8)
+            : RankedResort.nearest(to: locator.location, in: resorts, pass: pass, count: 8)
     }
 
     var body: some View {
@@ -37,9 +43,16 @@ struct MenuBarPanel: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
+            ResortSearchField(text: $searchText)
+                .padding(.horizontal, 12)
+                .padding(.bottom, 10)
             Divider()
 
-            if locator.location == nil {
+            let items = shown
+            if isSearching && items.isEmpty {
+                NoSearchResults(text: searchText, pass: $pass)
+                    .frame(maxWidth: .infinity, minHeight: 120)
+            } else if !isSearching && locator.location == nil {
                 VStack(spacing: 8) {
                     if let message = locator.errorMessage {
                         Text(message).font(.callout).multilineTextAlignment(.center)
@@ -53,10 +66,10 @@ struct MenuBarPanel: View {
                 .padding()
             } else {
                 VStack(spacing: 0) {
-                    ForEach(nearest) { item in
+                    ForEach(items) { item in
                         row(item)
                             .task(id: item.resort.id) { await forecasts.load(item.resort) }
-                        if item.rank < nearest.count { Divider().padding(.leading, 12) }
+                        if item.rank < items.count { Divider().padding(.leading, 12) }
                     }
                 }
             }
@@ -89,7 +102,7 @@ struct MenuBarPanel: View {
                     Text(item.resort.name).font(.callout.weight(.semibold)).lineLimit(1)
                     PassBadges(resort: item.resort)
                 }
-                Text(unit.format(meters: item.meters)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                Text(item.distanceText(unit)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
             }
             Spacer(minLength: 4)
             ForecastStrip(days: forecasts.days(for: item.resort), imperial: unit == .miles)

@@ -14,14 +14,16 @@ struct ContentView: View {
     @State private var forecastResort: Resort?
     @AppStorage("passFilter") private var pass: PassFilter = .all
     @Environment(\.openURL) private var openURL
+    @State private var searchText = ""
 
-    private var nearest: [RankedResort] {
-        RankedResort.nearest(to: locator.location, in: resorts, pass: pass, count: resultCount)
-    }
+    private var isSearching: Bool { !ResortQuery(searchText).isEmpty }
 
     var body: some View {
         VStack(spacing: 0) {
             header
+            ResortSearchField(text: $searchText)
+                .padding(.horizontal)
+                .padding(.bottom, 12)
             Divider()
             content
             Divider()
@@ -84,7 +86,15 @@ struct ContentView: View {
 
     @ViewBuilder
     private var content: some View {
-        if let message = locator.errorMessage, locator.location == nil {
+        if isSearching {
+            let results = RankedResort.search(ResortQuery(searchText), near: locator.location, in: resorts, pass: pass)
+            if results.isEmpty {
+                NoSearchResults(text: searchText, pass: $pass)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                resortList(results)
+            }
+        } else if let message = locator.errorMessage, locator.location == nil {
             VStack(spacing: 12) {
                 Image(systemName: "location.slash").font(.system(size: 40)).foregroundStyle(.secondary)
                 Text(message).multilineTextAlignment(.center).frame(maxWidth: 360)
@@ -109,14 +119,18 @@ struct ContentView: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            List(nearest) { item in
-                ResortRow(rank: item.rank, resort: item.resort, distance: unit.format(meters: item.meters),
-                          days: forecasts.days(for: item.resort), imperial: unit == .miles,
-                          onForecast: { forecastResort = item.resort })
-                    .task(id: item.resort.id) { await forecasts.load(item.resort) }
-            }
-            .listStyle(.inset(alternatesRowBackgrounds: true))
+            resortList(RankedResort.nearest(to: locator.location, in: resorts, pass: pass, count: resultCount))
         }
+    }
+
+    private func resortList(_ items: [RankedResort]) -> some View {
+        List(items) { item in
+            ResortRow(rank: item.rank, resort: item.resort, distance: item.distanceText(unit),
+                      days: forecasts.days(for: item.resort), imperial: unit == .miles,
+                      onForecast: { forecastResort = item.resort })
+                .task(id: item.resort.id) { await forecasts.load(item.resort) }
+        }
+        .listStyle(.inset(alternatesRowBackgrounds: true))
     }
 
     private var footer: some View {
@@ -154,6 +168,57 @@ struct ContentView: View {
     }
 }
 
+/// Search bar for the main window and the menu bar panel. ⌘F jumps to it, Esc clears it.
+struct ResortSearchField: View {
+    @Binding var text: String
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            TextField("Search all resorts by name, state or country", text: $text)
+                .textFieldStyle(.plain)
+                .autocorrectionDisabled()
+                .focused($focused)
+                .onExitCommand { text = "" }
+            if !text.isEmpty {
+                Button {
+                    text = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear search")
+            }
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 7))
+        .background {
+            Button("Search") { focused = true }
+                .keyboardShortcut("f", modifiers: .command)
+                .opacity(0)
+                .accessibilityHidden(true)
+        }
+    }
+}
+
+struct NoSearchResults: View {
+    let text: String
+    @Binding var pass: PassFilter
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Text("No \(pass == .all ? "" : "\(pass.title) Pass ")resorts match “\(text)”")
+                .foregroundStyle(.secondary)
+            if pass != .all {
+                Button("Search All Resorts") { pass = .all }
+            }
+        }
+        .padding()
+    }
+}
+
 struct ResortRow: View {
     let rank: Int
     let resort: Resort
@@ -161,6 +226,7 @@ struct ResortRow: View {
     let days: [ForecastDay]?
     let imperial: Bool
     let onForecast: () -> Void
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         HStack(spacing: 12) {
@@ -185,6 +251,13 @@ struct ResortRow: View {
             }
             .buttonStyle(.borderless)
             .help("14-day snow and weather forecast")
+            Button { openWindow(id: "trailMap", value: resort) } label: {
+                Image(systemName: "figure.skiing.downhill")
+            }
+            .buttonStyle(.borderless)
+            .disabled(TrailMaps.entry(for: resort) == nil)
+            .help("Trail map with runs and lifts")
+            .accessibilityLabel("Trail map")
             MapButton(resort: resort)
         }
         .padding(.vertical, 4)

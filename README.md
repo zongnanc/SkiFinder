@@ -16,7 +16,10 @@
 
 ## Features
 
-- **Nearest resorts first.** Uses your location to rank 431 ski resorts by distance (413 in the US and Canada, plus a few worldwide).
+- **Nearest resorts first.** Uses your location to rank 441 ski resorts by distance (423 in the US and Canada, plus a few worldwide).
+- **Search.** On the Mac and iPhone, search every resort in the list by name, state or country. It works together with the pass filter.
+- **Trail maps.** Every resort in the list has an interactive map of its runs and lifts, on the iPhone and the Mac. Elevation lines show how high you are (every 100 ft or 25 m, with labels), and tapping a run or lift shows its top, bottom and drop. The background is the real terrain from Apple's aerial photos, turned snowy white with the trees and ridges still showing. Pan, zoom, switch to satellite, and tap a run or lift for its name and rating. The runs and lifts are stored in the app, so they show without a signal.
+- **Ski tracker (iPhone).** Marks your position on the trail map as you ski, with your track, speed and elevation. It runs only when you've switched it on *and* you're inside a ski resort (within about 500 m of a run or lift). The map zooms in close and follows you; move it by hand and it returns to you after 5 seconds. It starts while SkiFinder is open, then carries on with the phone in your pocket and stops when you leave.
 - **IKON and EPIC badges.** Resorts on the 2026/27 Ikon Pass and Epic Pass are marked. A filter shows all resorts, or only Ikon or only Epic ones.
 - **14-day snow forecast.** Every row shows each day's weather and new snow. Open a resort for temperature, chance of precipitation, wind, gusts and base depth.
 - **Snow quality colors.** All the apps use the same scale: 🟣 Powder (6"+ fresh), 🟢 Good, 🟠 Fair, 🔴 Thin base.
@@ -29,9 +32,9 @@
 
 ## Screenshots
 
-| iPhone | Epic filter | Forecast | Widget | Watch |
-|:---:|:---:|:---:|:---:|:---:|
-| <img src="screenshots/iphone-list-quality.png" width="170"> | <img src="screenshots/iphone-epic.png" width="170"> | <img src="screenshots/iphone-forecast.png" width="170"> | <img src="screenshots/iphone-widget-quality.png" width="170"> | <img src="screenshots/watch-list.png" width="150"> |
+| iPhone | Trail map and ski tracker | Epic filter | Forecast | Widget | Watch |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| <img src="screenshots/iphone-list-quality.png" width="170"> | <img src="screenshots/iphone-trail-map.png" width="170"> | <img src="screenshots/iphone-epic.png" width="170"> | <img src="screenshots/iphone-forecast.png" width="170"> | <img src="screenshots/iphone-widget-quality.png" width="170"> | <img src="screenshots/watch-list.png" width="150"> |
 
 | Mac menu bar panel | Mac forecast window |
 |:---:|:---:|
@@ -59,15 +62,16 @@ xcodebuild -project SkiFinder.xcodeproj -scheme SkiFinder -configuration Debug \
 
 | Folder | What's inside |
 |---|---|
-| `SkiFinder/` | Mac app, plus code shared by all targets: `Resort.swift`, `LocationManager.swift`, `Forecast.swift`, `resorts.json` |
+| `SkiFinder/` | Mac app, plus code shared by all targets: `Resort.swift`, `LocationManager.swift`, `Forecast.swift`, the trail map files, `resorts.json`, `ResortMaps/` |
 | `SkiFinderiOS/` | iPhone app |
 | `SkiFinderWatch/` | Apple Watch app |
 | `SkiFinderWidget/` | Home Screen widget |
-| `tools/` | Scripts that build the resort list, tag Ikon resorts and draw the icon |
+| `tools/` | Scripts that build the resort list, build the trail maps, tag Ikon resorts and draw the icon |
 
 ## Data and credits
 
 - **Resorts:** from [OpenSkiMap](https://openskimap.org), © OpenStreetMap contributors (ODbL). `tools/filter_resorts.py` keeps only public areas that have a chairlift or gondola and at least 100 m of vertical, and it merges areas that belong to one resort. You can load your own list in the Mac app with **Import List…**.
+- **Trail maps:** runs and lifts from [OpenSkiMap](https://openskimap.org), © OpenStreetMap contributors. The files in `SkiFinder/ResortMaps` are made by `tools/build_maps.py` and are under the [ODbL](https://opendatacommons.org/licenses/odbl/). They don't show closures or hazards, so follow the resort's signs and ski patrol.
 - **Ikon Pass list:** taken from ikonpass.com (2026/27 season) by `tools/tag_ikon.py`.
 - **Epic Pass list:** the 2026/27 North American roster as listed by [ZRankings](https://www.zrankings.com/epic-pass) (checked against epicpass.com), plus Vail-owned Perisher, set by `tools/tag_epic.py`. Some Canadian Epic resorts are limited to 7 days, and overseas partner resorts aren't marked yet.
 - Check pass access, limits and blackout dates with Ikon or Epic before you plan a trip.
@@ -75,3 +79,19 @@ xcodebuild -project SkiFinder.xcodeproj -scheme SkiFinder -configuration Debug \
 - Distances are straight-line, not driving distance.
 
 SkiFinder isn't affiliated with Ikon Pass, Alterra Mountain Company, Epic Pass, Vail Resorts or any resort.
+
+### Terrain height credits
+
+The elevation lines are built by `tools/build_elevation.py` from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), which combine:
+
+- ArcticDEM terrain data: DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736
+- Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017
+- Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich
+- Canada terrain data contains information licensed under the Open Government Licence – Canada
+- Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers
+- Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+- Mexico terrain data source: INEGI, Continental relief, 2016
+- New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved)
+- Norway terrain data © Kartverket
+- United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved
+- United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey

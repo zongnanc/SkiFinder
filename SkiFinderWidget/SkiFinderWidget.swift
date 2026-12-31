@@ -96,7 +96,7 @@ struct Provider: TimelineProvider {
             for item in nearest {
                 group.addTask {
                     guard let days = try? await ForecastService.forecast(for: item.resort) else { return nil }
-                    return WidgetResort(resort: item.resort, meters: item.meters, days: days)
+                    return WidgetResort(resort: item.resort, meters: item.meters ?? 0, days: days)
                 }
             }
             var out: [WidgetResort] = []

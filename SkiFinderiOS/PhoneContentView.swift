@@ -10,26 +10,49 @@ struct PhoneContentView: View {
     @AppStorage("mapsApp") private var mapsApp: MapsApp = .apple
     @State private var resorts: [Resort] = ResortStore.load()
     @Environment(\.openURL) private var openURL
+    @State private var searchText = ""
+    @EnvironmentObject private var tracker: SkiTracker
 
-    private var nearest: [RankedResort] {
-        RankedResort.nearest(to: locator.location, in: resorts, pass: pass, count: resultCount)
+    private var trackedConvention: String {
+        tracker.resort.flatMap(TrailMaps.map)?.convention ?? "north_america"
     }
+
+    private var isSearching: Bool { !ResortQuery(searchText).isEmpty }
 
     var body: some View {
         NavigationStack {
             content
                 .navigationTitle("Nearest Resorts")
                 .toolbar { toolbar }
+                .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always),
+                            prompt: "Resort, state or country")
+                .autocorrectionDisabled()
                 .navigationDestination(for: Resort.self) { resort in
                     PhoneForecastView(resort: resort)
                 }
+                .navigationDestination(for: TrailMaps.Entry.self) { PhoneTrailMapView(entry: $0) }
         }
         .onAppear { if locator.location == nil { locator.requestLocation() } }
     }
 
     @ViewBuilder
     private var content: some View {
-        if let message = locator.errorMessage, locator.location == nil {
+        if isSearching {
+            let results = RankedResort.search(ResortQuery(searchText), near: locator.location, in: resorts, pass: pass)
+            if results.isEmpty {
+                ContentUnavailableView {
+                    Label("No Results", systemImage: "magnifyingglass")
+                } description: {
+                    Text("No \(pass == .all ? "" : "\(pass.title) Pass ")resorts match “\(searchText)”.")
+                } actions: {
+                    if pass != .all {
+                        Button("Search All Resorts") { pass = .all }
+                    }
+                }
+            } else {
+                resortList(results)
+            }
+        } else if let message = locator.errorMessage, locator.location == nil {
             VStack(spacing: 14) {
                 Image(systemName: "location.slash").font(.system(size: 44)).foregroundStyle(.secondary)
                 Text(message).multilineTextAlignment(.center)
@@ -45,32 +68,44 @@ struct PhoneContentView: View {
                 Text("Finding your location…").foregroundStyle(.secondary)
             }
         } else {
-            List {
+            resortList(RankedResort.nearest(to: locator.location, in: resorts, pass: pass, count: resultCount))
+        }
+    }
+
+    private func resortList(_ items: [RankedResort]) -> some View {
+        List {
+            if !isSearching {
                 Section {
-                    ForEach(nearest) { item in
-                        NavigationLink(value: item.resort) {
-                            PhoneResortRow(item: item, unit: unit, days: forecasts.days(for: item.resort))
-                        }
-                        .task(id: item.resort.id) { await forecasts.load(item.resort) }
-                        .contextMenu { mapButtons(for: item.resort) }
-                        .swipeActions(edge: .trailing) {
-                            Button {
-                                open(item.resort, in: mapsApp)
-                            } label: {
-                                Label("Map", systemImage: "map")
-                            }
-                            .tint(.blue)
-                        }
+                    SkiTrackerCard(convention: trackedConvention)
+                    if let here = tracker.resort {
+                        NavigationLink(value: here) { Label("Show Me on the Trail Map", systemImage: "map") }
                     }
-                } header: {
-                    QualityLegend(fontSize: 11).textCase(nil)
-                } footer: {
-                    Text("Resorts © OpenSkiMap contributors (ODbL). Weather by Open-Meteo.com (CC BY 4.0). Tap a resort for its 14-day forecast; swipe left to open the map.")
                 }
             }
-            .listStyle(.insetGrouped)
-            .refreshable { locator.requestLocation() }
+            Section {
+                ForEach(items) { item in
+                    NavigationLink(value: item.resort) {
+                        PhoneResortRow(item: item, unit: unit, days: forecasts.days(for: item.resort))
+                    }
+                    .task(id: item.resort.id) { await forecasts.load(item.resort) }
+                    .contextMenu { mapButtons(for: item.resort) }
+                    .swipeActions(edge: .trailing) {
+                        Button {
+                            open(item.resort, in: mapsApp)
+                        } label: {
+                            Label("Map", systemImage: "map")
+                        }
+                        .tint(.blue)
+                    }
+                }
+            } header: {
+                QualityLegend(fontSize: 11).textCase(nil)
+            } footer: {
+                Text("Resorts © OpenSkiMap contributors (ODbL). Weather by Open-Meteo.com (CC BY 4.0). Tap a resort for its trail map and 14-day forecast; swipe left to open the map.")
+            }
         }
+        .listStyle(.insetGrouped)
+        .refreshable { locator.requestLocation() }
     }
 
     @ToolbarContentBuilder
@@ -138,7 +173,7 @@ struct PhoneResortRow: View {
                 Text(item.resort.name).font(.headline).lineLimit(1)
                 PassBadges(resort: item.resort)
                 Spacer()
-                Text(unit.format(meters: item.meters))
+                Text(item.distanceText(unit))
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(.secondary)
             }

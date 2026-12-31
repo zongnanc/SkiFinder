@@ -14,6 +14,14 @@ struct SkiFinderApp: App {
         }
         .windowResizability(.contentMinSize)
 
+        // One trail map window per resort.
+        WindowGroup("Trail Map", id: "trailMap", for: Resort.self) { $resort in
+            if let resort {
+                MacTrailMapView(resort: resort).frame(minWidth: 560, minHeight: 420)
+            }
+        }
+        .defaultSize(width: 980, height: 720)
+
         // Drops down from the menu bar at the top of the screen.
         MenuBarExtra {
             MenuBarPanel()
