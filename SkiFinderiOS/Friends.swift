@@ -78,6 +78,23 @@ struct Friend: Identifiable {
     }
 }
 
+/// How often your position goes out and friends' positions come in, while you're tracking at a resort.
+enum SyncPace: Int, CaseIterable, Identifiable {
+    case fast = 15, usual = 30, slow = 60
+
+    var id: Self { self }
+    var seconds: TimeInterval { TimeInterval(rawValue) }
+    var title: String {
+        switch self {
+        case .fast: "15 sec"
+        case .usual: "30 sec"
+        case .slow: "1 min"
+        }
+    }
+
+    static var saved: SyncPace { SyncPace(rawValue: UserDefaults.standard.integer(forKey: "friendsPace")) ?? .usual }
+}
+
 /// The sharing rules. Your position goes to a friend only while both of you track at the same resort.
 enum FriendSharing {
     /// Longer than a chairlift ride without a signal. Older news no longer counts.
@@ -107,10 +124,11 @@ enum FriendSharing {
     }
 
     /// Whether the difference is worth sending.
-    static func shouldSend(_ new: SkierPresence?, after old: SkierPresence?) -> Bool {
+    static func shouldSend(_ new: SkierPresence?, after old: SkierPresence?, pace: SyncPace) -> Bool {
         guard let new, let old else { return (new == nil) != (old == nil) }
         if new.resort != old.resort || (new.coordinate == nil) != (old.coordinate == nil) || new.activity != old.activity || new.plan != old.plan { return true }
-        if new.at.timeIntervalSince(old.at) >= 120 { return true }
+        // Someone who stands still is heard from every 2 minutes at least, so their news never gets stale.
+        if new.at.timeIntervalSince(old.at) >= 120 - pace.seconds { return true }
         guard let a = new.coordinate, let b = old.coordinate else { return false }
         return CLLocation(latitude: a.latitude, longitude: a.longitude).distance(from: CLLocation(latitude: b.latitude, longitude: b.longitude)) > 15
     }
@@ -144,6 +162,9 @@ final class FriendStore: ObservableObject {
     @Published var profile: SkierProfile { didSet { if profile != oldValue { save(); profileChanged = true } } }
     @Published var isPaused = UserDefaults.standard.bool(forKey: "friendsPaused") {
         didSet { UserDefaults.standard.set(isPaused, forKey: "friendsPaused"); syncSoon() }
+    }
+    @Published var pace = SyncPace.saved {
+        didSet { if pace != oldValue { UserDefaults.standard.set(pace.rawValue, forKey: "friendsPace"); syncSoon() } }
     }
 
     /// Nil when this build has no iCloud, and then the app shows nothing about friends.
@@ -213,9 +234,19 @@ final class FriendStore: ObservableObject {
             await finishSync()
             UIApplication.shared.endBackgroundTask(job)
             while !Task.isCancelled, tracker?.resort != nil || (isActive && friends.contains { $0.profile != nil }) {
-                try? await Task.sleep(for: .seconds(tracker?.resort == nil ? 45 : isActive ? 15 : 30))
+                try? await Task.sleep(for: .seconds(tracker?.resort == nil ? 45 : isMeeting ? SyncPace.fast.seconds : pace.seconds))
                 if !Task.isCancelled { await finishSync() }
             }
+        }
+    }
+
+    /// A friend is at your resort but hasn't sent a position yet, because their iPhone is only now hearing that you're there too.
+    /// Until they're on your map it's worth asking more often.
+    private var isMeeting: Bool {
+        guard !isPaused, let resort = tracker?.resort?.file else { return false }
+        return friends.contains {
+            guard let theirs = $0.presence, theirs.coordinate == nil else { return false }
+            return Date().timeIntervalSince(theirs.at) < FriendSharing.stale && Self.together(theirs.resort, resort)
         }
     }
 
@@ -254,7 +285,7 @@ final class FriendStore: ObservableObject {
                                                      paused: isPaused, now: now, together: Self.together)
                     // After a restart nothing is known about what friends can still see, so it's always replaced.
                     let known = sent[friend.id]
-                    if known == nil || isNewProfile || announce || FriendSharing.shouldSend(new, after: known!) { changes.updateValue(new, forKey: friend.id) }
+                    if known == nil || isNewProfile || announce || FriendSharing.shouldSend(new, after: known!, pace: pace) { changes.updateValue(new, forKey: friend.id) }
                 }
                 if !changes.isEmpty {
                     try await service.publish(profile, seen: seen, to: changes)

@@ -1,7 +1,7 @@
 import Foundation
 import MapKit
 
-/// How an avatar gets from one known position to the next. Yours arrives every second and a friend's every 15 to 30 seconds,
+/// How an avatar gets from one known position to the next. Yours arrives every second and a friend's every 15 to 60 seconds,
 /// so in between the avatar glides, along the run or lift where it can, instead of jumping.
 struct Glide {
     struct Spot {
@@ -36,11 +36,12 @@ struct Glide {
     /// Along the runs and lifts for a friend, from where the avatar is now to the latest news, which is `gap` seconds newer than the last.
     init(from a: MKMapPoint, _ leaving: SkiActivity?, to b: MKMapPoint, _ arriving: SkiActivity?, on map: TrailMap, at start: TimeInterval, gap: TimeInterval) {
         // After standing still or losing the signal the gap says little. A bit longer than the gap, because news can be late.
-        let duration = max(1, min(gap, 30)) * 1.15
+        let isLate = gap > 75
+        let duration = max(1, isLate ? 30 : gap) * 1.15
         let meters = MKMetersPerMapPointAtLatitude(b.coordinate.latitude)
         let straight = a.distance(to: b)
         // 80 km/h, in meters per second, or 45 after a long silence. Faster than that is an old position catching up.
-        let fastest = gap > 45 ? 12.0 : 22
+        let fastest = isLate ? 12.0 : 22
         guard straight / duration <= fastest else {
             self.init(from: a, to: b, at: start, lasting: 1)
             return

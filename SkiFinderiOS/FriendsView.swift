@@ -117,6 +117,20 @@ struct FriendsView: View {
                         Spacer(minLength: 0)
                         Toggle("Share status and location", isOn: Binding(get: { !store.isPaused }, set: { store.isPaused = !$0 })).labelsHidden()
                     }
+                    HStack(spacing: 0) {
+                        Text("Sync every")
+                        InfoButton("Sync", [
+                            InfoNote("arrow.triangle.2.circlepath", "How often your location is sent and your friends' locations are updated, while you're tracking together at a resort."),
+                            InfoNote("battery.75percent", "A shorter time is fresher but uses more battery."),
+                            InfoNote("person.2", "Your friend's own setting counts too. For the freshest map, both pick a short time."),
+                        ])
+                        Spacer(minLength: 12)
+                        Picker("Sync every", selection: $store.pace) {
+                            ForEach(SyncPace.allCases) { Text($0.title).tag($0) }
+                        }
+                        .pickerStyle(.segmented).fixedSize()
+                    }
+                    .disabled(store.isPaused)
                 }
                 if let message = store.message {
                     Section { Label(message, systemImage: "exclamationmark.icloud").foregroundStyle(.secondary) }
