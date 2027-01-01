@@ -1353,7 +1353,7 @@ private enum Shader {
     out.up = _geometry.normal;
     """
 
-    /// Chairs and cabins go up on the right and come down on the other side. They get smaller where they turn around.
+    /// Chairs, cabins and tow bars go up on the right and come down on the other side. They get smaller where they turn around.
     static let chairPlace = """
     #pragma arguments
     texture2d<float, access::sample> cables;
@@ -1367,7 +1367,7 @@ private enum Shader {
     #pragma body
     uint row = uint(_geometry.texcoords[0].x + 0.5);
     float round = _geometry.texcoords[1].x, side = _geometry.texcoords[1].y, apart = _geometry.texcoords[2].x, rank = _geometry.texcoords[2].y;
-    float turn = fract(_geometry.texcoords[0].y + travel / round);
+    float turn = fract(_geometry.texcoords[0].y + travel * cables.read(uint2(0, row)).w / round);
     bool isDown = turn > 0.5;
     float along = isDown ? 2.0 - 2.0 * turn : 2.0 * turn;
     float size = 1.0;

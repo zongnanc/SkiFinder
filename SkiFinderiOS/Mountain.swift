@@ -314,7 +314,8 @@ struct Mountain: @unchecked Sendable {
         let up: Double
         switch type {
         case "magic_carpet", "funicular", "railway": return (line, [])
-        case "rope_tow", "platter", "t-bar", "j-bar", "drag_lift": up = 5
+        case "rope_tow": up = 3
+        case "platter", "t-bar", "j-bar", "drag_lift": up = 5
         case "gondola", "cable_car", "mixed_lift": up = 16
         default: up = 11
         }
