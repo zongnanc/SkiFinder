@@ -16,12 +16,16 @@ struct PhoneContentView: View {
     @EnvironmentObject private var friendStore: FriendStore
     private enum Tab { case resorts, tracker, profile }
     @State private var tab = Tab.resorts
+    /// In the tracker, whether the map that fills the screen is dark. Nil without a map.
+    @State private var nightMap: Bool?
     @State private var isSearchOpen = false
     /// Goes up when you tap the list's own button, to go back to the top.
     @State private var toTop = 0
     @FocusState private var isTyping: Bool
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var mapScheme: ColorScheme? { tab == .tracker ? nightMap.map { $0 ? .dark : .light } : nil }
 
     private var isSearching: Bool { !ResortQuery(searchText).isEmpty }
 
@@ -34,9 +38,12 @@ struct PhoneContentView: View {
                 case .profile: FriendsView { tab = .resorts }
                 }
             }
+            .onPreferenceChange(NightMap.self) { night in Task { @MainActor in nightMap = night } }
             .background(Color(.systemGroupedBackground))
-            // Keeps the list from running into the clock.
-            .safeAreaInset(edge: .top, spacing: 0) { Color.clear.frame(height: 0).background(scheme == .dark ? AnyShapeStyle(.black) : AnyShapeStyle(.bar)) }
+            // Keeps the list from running into the clock. The tracker's map goes on behind it.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                Color.clear.frame(height: 0).background(mapScheme != nil ? AnyShapeStyle(.clear) : scheme == .dark ? AnyShapeStyle(.black) : AnyShapeStyle(.bar))
+            }
             .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
             .onChange(of: friendStore.wanted, initial: true) { _, id in if id != nil { tab = .tracker } }
             .navigationTitle(tab == .profile ? "Profile" : tab == .tracker ? "Tracker" : "Resorts")
@@ -94,7 +101,8 @@ struct PhoneContentView: View {
             }
         }
         .frame(height: 58)
-        .modifier(SeeThroughBar())
+        .modifier(SeeThroughBar(isClear: mapScheme != nil, shape: Capsule()))
+        .environment(\.colorScheme, mapScheme ?? scheme)
         .padding(.horizontal, 20).padding(.vertical, 6)
     }
 
@@ -217,17 +225,25 @@ struct PhoneContentView: View {
 }
 
 /// See-through glass on iOS 26, a see-through blur before that.
-struct SeeThroughBar: ViewModifier {
+struct SeeThroughBar<Outline: InsettableShape>: ViewModifier {
+    /// Right on a map that fills the screen. Glass turns white over snow, so there it's only a thin edge and a hint of a fill.
+    var isClear = false
+    let shape: Outline
     @Environment(\.colorScheme) private var scheme
 
     func body(content: Content) -> some View {
+        let edge = scheme == .dark ? Color(UIColor.nightEdge) : .white
+        // Never two versions of the content, which would close an open menu when the bar changes.
+        let print = content.modifier(MapPrint(isNight: scheme == .dark, isOn: isClear)).background {
+            if isClear { shape.fill(edge.opacity(0.3)).overlay(shape.strokeBorder((scheme == .dark ? Color.white : .black).opacity(0.13), lineWidth: 1)) }
+        }
         if #available(iOS 26, *) {
             // The tint can't be seen. Without a change in it, the glass stays light when the app turns black.
-            content.glassEffect(.regular.interactive().tint((scheme == .dark ? Color.black : .white).opacity(0.01)), in: Capsule())
+            print.glassEffect(isClear ? .identity : .regular.interactive().tint((scheme == .dark ? Color.black : .white).opacity(0.01)), in: shape)
         } else {
-            content.background(.ultraThinMaterial, in: Capsule())
-                .overlay(Capsule().strokeBorder(.primary.opacity(0.1)))
-                .shadow(color: .black.opacity(0.15), radius: 10, y: 3)
+            print.background(.ultraThinMaterial.opacity(isClear ? 0 : 1), in: shape)
+                .overlay(shape.strokeBorder(.primary.opacity(isClear ? 0 : 0.1)))
+                .shadow(color: .black.opacity(isClear ? 0 : 0.15), radius: 10, y: 3)
         }
     }
 }

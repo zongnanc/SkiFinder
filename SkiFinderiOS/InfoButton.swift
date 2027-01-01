@@ -19,6 +19,8 @@ struct InfoNote: Identifiable {
 struct InfoButton<Extra: View>: View {
     let title: String
     let notes: [InfoNote]
+    /// Right on a map, where it gets a see-through circle.
+    var isOnMap = false
     @ViewBuilder let extra: Extra
     @State private var isOpen = false
     /// In the lower half of the screen, where there's more room above.
@@ -26,7 +28,11 @@ struct InfoButton<Extra: View>: View {
 
     var body: some View {
         Button { isOpen = true } label: {
-            Image(systemName: "info.circle").imageScale(.large).frame(width: 44, height: 36).contentShape(Rectangle())
+            if isOnMap {
+                Image(systemName: "info").font(.title3.weight(.medium)).modifier(MapCircle())
+            } else {
+                Image(systemName: "info.circle").imageScale(.large).frame(width: 44, height: 36).contentShape(Rectangle())
+            }
         }
         .buttonStyle(.borderless)
         .foregroundStyle(Color.accentColor)

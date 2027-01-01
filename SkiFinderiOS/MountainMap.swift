@@ -63,9 +63,9 @@ final class MountainView: UIView {
         }
     }
 
-    var covered: CGFloat = 0
+    var covered: CGFloat = 0, coveredTop: CGFloat = 0
     /// What the bars and the edges of the screen hide at the top and the bottom.
-    var lostTop: CGFloat { safeAreaInsets.top }
+    var lostTop: CGFloat { coveredTop + safeAreaInsets.top }
     var lost: CGFloat { covered + safeAreaInsets.bottom }
 
     override func safeAreaInsetsDidChange() {
@@ -125,6 +125,8 @@ extension MountainMap {
         private weak var view: MountainView?
         private var mountain: Mountain?
         private var loading: Task<Void, Never>?
+        /// How much more the bars cover at the bottom than at the top. Follows slowly when a bar changes.
+        private var shift = 0.0
 
         private let camera = SCNNode()
         private let terrain = Coordinator.material(Shader.terrainPlace, Shader.terrainLook)
@@ -226,6 +228,7 @@ extension MountainMap {
         func install(on view: MountainView) {
             self.view = view
             view.covered = canvas.covered
+            view.coveredTop = canvas.coveredTop
             view.onLayout = { [weak self] in self?.laidOut() }
             view.compass.addTarget(self, action: #selector(turnNorth), for: .touchUpInside)
             let scene = SCNScene()
@@ -383,6 +386,8 @@ extension MountainMap {
             focused = canvas.focusRequest
             isDrawn = canvas.isDrawn
             paint()
+            view.coveredTop = canvas.coveredTop
+            shift = view.lost - view.lostTop
             whole = overview(tilt: Self.wholeTilt)
             updatePeople()
             let goal = canvas.following ? following() ?? whole : whole
@@ -447,6 +452,8 @@ extension MountainMap {
             guard fitted >= 0 else { return begin() }
             whole = overview(tilt: Self.wholeTilt)
             place()
+            // What covers the map has changed. The clock moves the middle there.
+            startClock()
         }
 
         // MARK: Updates
@@ -455,8 +462,9 @@ extension MountainMap {
             canvas = new
             snowfall.set(new.sky)
             guard let mountain, fitted >= 0 else { return }
-            if view?.covered != new.covered {
+            if view?.covered != new.covered || view?.coveredTop != new.coveredTop {
                 view?.covered = new.covered
+                view?.coveredTop = new.coveredTop
                 view?.setNeedsLayout()
             }
             if isDrawn != new.isDrawn { changeInk() }
@@ -539,9 +547,9 @@ extension MountainMap {
 
         // MARK: Moving the camera
 
-        private func lens(_ eye: Eye, middle: Double, rise: Double) -> Lens? {
+        private func lens(_ eye: Eye, middle: Double, rise: Double, shift: Double? = nil) -> Lens? {
             guard let view, let ground = mountain?.ground else { return nil }
-            return Lens(eye, target: Place(eye.x, middle, eye.z), size: view.bounds.size, covered: view.lost - view.lostTop) {
+            return Lens(eye, target: Place(eye.x, middle, eye.z), size: view.bounds.size, covered: shift ?? self.shift) {
                 ground.contains($0, $1) ? ground.height($0, $1) * rise : -1000
             }
         }
@@ -555,7 +563,7 @@ extension MountainMap {
             let free = CGRect(x: 0, y: view.lostTop, width: view.bounds.width, height: view.bounds.height - view.lostTop - view.lost).insetBy(dx: 16, dy: 22)
             for _ in 0..<24 {
                 let y = ground.height(eye.x, eye.z)
-                guard let lens = lens(eye, middle: y, rise: 1) else { break }
+                guard let lens = lens(eye, middle: y, rise: 1, shift: view.lost - view.lostTop) else { break }
                 let spots = mountain.outline.compactMap(lens.screen)
                 guard spots.count == mountain.outline.count else { eye.away *= 1.4; continue }
                 let left = spots.map(\.x).min()!, right = spots.map(\.x).max()!, top = spots.map(\.y).min()!, bottom = spots.map(\.y).max()!
@@ -666,6 +674,8 @@ extension MountainMap {
                 slide = CGPoint(x: slide.x * keep, y: slide.y * keep)
                 isFast = true
             }
+            let goal = view.lost - view.lostTop
+            if abs(goal - shift) > 0.3 { shift += (goal - shift) * (1 - exp(-passed / 0.25)); isBusy = true } else { shift = goal }
             let high = ground.height(eye.x, eye.z) * rise
             middle += (high - middle) * (rise < 1 ? 1 : 1 - exp(-passed / 0.25))
             if abs(high - middle) > 0.5 { isBusy = true }

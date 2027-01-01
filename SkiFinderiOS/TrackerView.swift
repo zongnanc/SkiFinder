@@ -18,27 +18,32 @@ struct TrackerView: View {
     @Environment(\.openURL) private var openURL
     @State private var found: TrailMaps.Entry?
     @State private var hasLooked = false
+    @State private var isNight = false
+    /// How much of the map the print at the top covers.
+    @State private var header = 0.0
 
     private var entry: TrailMaps.Entry? { tracker.resort ?? found }
 
     var body: some View {
-        VStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    Button(action: close) { Label("Resorts", systemImage: "chevron.left").frame(minHeight: 36) }
-                    Spacer()
-                    about
-                }
-                Text(entry?.name ?? "Ski Tracker").font(.title.bold()).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
-                if let entry { SkiTrackerStatus(convention: TrailMaps.map(for: entry)?.convention) }
-            }
-            .padding(.horizontal, 18).padding(.bottom, 10)
+        ZStack {
             if let entry {
-                Divider()
-                // A new map when you ski across to a connected resort.
-                ResortMap(entry: entry, bottomRoom: 108).id(entry)
+                // A new map when you ski across to a connected resort. It fills the whole screen, under the bars.
+                ResortMap(entry: entry, bottomRoom: 108, header: header).id(entry)
+                    .safeAreaInset(edge: .top, spacing: 0) { mapHeader(entry) }
+                    .onPreferenceChange(NightMap.self) { night in Task { @MainActor in isNight = night ?? false } }
             } else {
-                noResort.frame(maxWidth: .infinity, maxHeight: .infinity)
+                VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            Button(action: close) { Label("Resorts", systemImage: "chevron.left").frame(minHeight: 36) }
+                            Spacer()
+                            about
+                        }
+                        Text("Ski Tracker").font(.title.bold()).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
+                    }
+                    .padding(.horizontal, 18).padding(.bottom, 10)
+                    noResort.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             }
         }
         .overlay(alignment: .bottom) {
@@ -49,6 +54,27 @@ struct TrackerView: View {
         .onChange(of: phase) { _, now in if now == .active { check() } }
         .onChange(of: locator.location?.timestamp) { look() }
         .onChange(of: locator.isLocating) { look() }
+    }
+
+    /// Only print and two buttons, right on the map. The print lets touches through to it.
+    private func mapHeader(_ entry: TrailMaps.Entry) -> some View {
+        let ink: Color = isNight ? .white : .black
+        let needsSettings = tracker.state == .needsPermission || tracker.state == .needsPreciseLocation
+        return VStack(spacing: 4) {
+            HStack(spacing: 8) {
+                Button(action: close) { Image(systemName: "chevron.left").font(.title3.weight(.medium)).modifier(MapCircle()) }
+                    .buttonStyle(.borderless).foregroundStyle(Color.accentColor).accessibilityLabel("Resorts")
+                Text(entry.name).font(.headline).lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity)
+                    .modifier(MapPrint(isNight: isNight)).accessibilityAddTraits(.isHeader).allowsHitTesting(false)
+                about
+            }
+            SkiTrackerStatus(convention: TrailMaps.map(for: entry)?.convention, ink: ink)
+                .modifier(MapPrint(isNight: isNight)).allowsHitTesting(needsSettings)
+        }
+        .foregroundStyle(ink)
+        .padding(.horizontal, 16).padding(.bottom, 2)
+        .onGeometryChange(for: Double.self) { $0.size.height } action: { header = $0 }
+        .environment(\.colorScheme, isNight ? .dark : .light)
     }
 
     private var about: some View {
@@ -64,7 +90,7 @@ struct TrackerView: View {
             InfoNote("house.lodge.fill", "Small lodges are restaurants, cafés and bars near the runs. Tap one for its name. Opening hours aren't known.", color: Color(FoodLabel.orange)),
             InfoNote("location.fill", "The map zooms back to you after 5 seconds. Tap to turn that off."),
             InfoNote("stop.circle", "Tracking ends when you leave the resort."),
-        ]) {
+        ], isOnMap: entry != nil) {
             if let entry, let map = TrailMaps.map(for: entry) {
                 Divider()
                 TrailMapLegend(map: map)

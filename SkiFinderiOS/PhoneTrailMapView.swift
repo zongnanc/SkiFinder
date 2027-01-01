@@ -22,7 +22,7 @@ struct PhoneTrailMapView: View {
                         .environment(\.colorScheme, isNight ? .dark : .light)
                 }
             }
-            .onPreferenceChange(NightMap.self) { night in Task { @MainActor in isNight = night } }
+            .onPreferenceChange(NightMap.self) { night in Task { @MainActor in isNight = night ?? false } }
             .navigationTitle(entry.name)
             .navigationBarTitleDisplayMode(.inline)
             // The map fills the screen, and only the title and buttons are on top. They go with the map, which can be dark while the app is light, or the other way around.
@@ -31,20 +31,36 @@ struct PhoneTrailMapView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text(entry.name).font(.headline).lineLimit(1).foregroundStyle(isNight ? .white : .black)
-                        .shadow(color: edge, radius: 2).shadow(color: edge.opacity(0.8), radius: 6)
+                        .modifier(MapPrint(isNight: isNight))
                         .accessibilityAddTraits(.isHeader)
                 }
                 ToolbarItem(placement: .topBarTrailing) { LegendButton(entry: entry) }
             }
     }
-
-    private var edge: Color { isNight ? Color(UIColor.nightEdge) : .white }
 }
 
-/// Whether the map on the page is dark right now.
-private struct NightMap: PreferenceKey {
-    static let defaultValue = false
-    static func reduce(value: inout Bool, nextValue: () -> Bool) { value = value || nextValue() }
+/// Whether the map on the page is dark right now. Nil without a map.
+struct NightMap: PreferenceKey {
+    static let defaultValue: Bool? = nil
+    static func reduce(value: inout Bool?, nextValue: () -> Bool?) { value = nextValue() ?? value }
+}
+
+/// A see-through circle for a button right on the map.
+struct MapCircle: ViewModifier {
+    func body(content: Content) -> some View {
+        content.frame(width: 44, height: 44).contentShape(Circle()).modifier(SeeThroughBar(isClear: true, shape: Circle()))
+    }
+}
+
+/// A glow around print that lies right on the map, so it can be read over anything.
+struct MapPrint: ViewModifier {
+    let isNight: Bool
+    var isOn = true
+
+    func body(content: Content) -> some View {
+        let edge = !isOn ? .clear : isNight ? Color(UIColor.nightEdge) : .white
+        content.shadow(color: edge, radius: 1).shadow(color: edge, radius: 2).shadow(color: edge.opacity(0.9), radius: 6)
+    }
 }
 
 struct LegendButton: View {
@@ -62,10 +78,12 @@ struct LegendButton: View {
 /// The trail map with you, your friends and the map buttons on it.
 struct ResortMap: View {
     let entry: TrailMaps.Entry
-    /// Room to leave at the bottom for a button over the map. 0 on a resort's own page, where the map fills the whole screen.
+    /// Room to leave at the bottom for a button over the map. 0 on a resort's own page.
     var bottomRoom: CGFloat = 0
     /// What a card over the map covers at the bottom.
     var card = 0.0
+    /// What print over the map covers at the top.
+    var header = 0.0
     @EnvironmentObject private var tracker: SkiTracker
     @State private var map: TrailMap?
     @State private var failed = false
@@ -110,7 +128,7 @@ struct ResortMap: View {
                 Group {
                     if !isFlat, map.elevation != nil { MountainMap(map: canvas(map)) } else { canvas(map) }
                 }
-                    .ignoresSafeArea(edges: bottomRoom > 0 ? [.horizontal, .bottom] : .all)
+                    .ignoresSafeArea()
                     .overlay {
                         // A tap anywhere else closes the list of plans.
                         if isPlanning {
@@ -174,7 +192,7 @@ struct ResortMap: View {
         }
         .onChange(of: isDrawn) { selection = nil }
         .onDisappear { refocus?.cancel() }
-        .preference(key: NightMap.self, value: isNight)
+        .preference(key: NightMap.self, value: map == nil ? nil : isNight)
         .task(id: entry) {
             let here = TrailMaps.resort(for: entry)
             // The store asks for new hours at most every half hour. What falls changes when the next hour starts.
@@ -204,7 +222,7 @@ struct ResortMap: View {
         TrailMapCanvas(map: map, unit: unit, selection: $selection,
                        position: tracker.position, me: SkierLook(friendStore.profile), activity: tracker.activity, plan: friendStore.plan?.kind, sky: hour.flatMap(SkyWeather.init), friends: dots, isNight: isNight, isDrawn: isDrawn,
                        focus: focus, focusRequest: focusRequest, following: $following,
-                       onHandsOff: refocusSoon, fitRequest: fit, covered: bottomRoom > 0 ? 76 : card)
+                       onHandsOff: refocusSoon, fitRequest: fit, covered: bottomRoom > 0 ? 76 : card, coveredTop: header)
     }
 
     private func show(_ friend: Friend) {
@@ -321,6 +339,8 @@ struct WeatherNote: View {
 /// What the ski tracker is doing right now, and where you are on the mountain.
 struct SkiTrackerStatus: View {
     var convention: String?
+    /// For print right on the map, where gray can't be read.
+    var ink: Color?
     @EnvironmentObject private var friendStore: FriendStore
     @EnvironmentObject private var tracker: SkiTracker
     @AppStorage("distanceUnit") private var unit: DistanceUnit = .miles
@@ -328,15 +348,15 @@ struct SkiTrackerStatus: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(status).font(.subheadline).foregroundStyle(.secondary)
+            Text(status).font(.subheadline).modifier(SmallPrint(ink: ink))
             if tracker.state == .needsPermission || tracker.state == .needsPreciseLocation,
                let url = URL(string: UIApplication.openSettingsURLString) {
                 Button("Open Settings") { openURL(url) }.font(.callout).buttonStyle(.borderless)
             }
             if let fix = tracker.position {
                 HStack {
-                    if let run = tracker.nearby { TrailFeatureLabel(feature: run, convention: convention ?? "north_america") }
-                    else { Text("Between runs").font(.headline).foregroundStyle(.secondary) }
+                    if let run = tracker.nearby { TrailFeatureLabel(feature: run, convention: convention ?? "north_america", ink: ink) }
+                    else { Text("Between runs").font(.headline).foregroundStyle(ink ?? .secondary) }
                     Spacer()
                     stat("Speed", fix.speed >= 0 ? Units.speed(kmh: fix.speed * 3.6, imperial: unit == .miles) : "–")
                     stat("Elevation", tracker.elevation.map(unit.height) ?? "–")
@@ -362,7 +382,7 @@ struct SkiTrackerStatus: View {
     private func stat(_ title: String, _ value: String) -> some View {
         VStack(alignment: .trailing, spacing: 1) {
             Text(value).font(.subheadline.weight(.semibold).monospacedDigit())
-            Text(title).font(.caption2).foregroundStyle(.secondary)
+            Text(title).font(.caption2).modifier(SmallPrint(ink: ink))
         }
         .padding(.leading, 10)
     }

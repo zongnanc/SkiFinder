@@ -131,6 +131,8 @@ struct TrailMapCanvas {
     var fitRequest = 0
     /// How much of the map a bar covers at the bottom. Keeps Apple's map credit above it.
     var covered: CGFloat = 0
+    /// The same at the top.
+    var coveredTop: CGFloat = 0
 
     @MainActor func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -334,7 +336,11 @@ struct TrailMapCanvas {
                 snowTask = Task { [weak self, weak view] in await self?.refineSnow(on: view) }
             }
             #if os(iOS)
-            if view.layoutMargins.bottom != new.covered + view.safeAreaInsets.bottom { view.layoutMargins.bottom = new.covered }
+            // Read, they include the safe area. Written, they don't, so all four go together.
+            let safe = view.safeAreaInsets, now = view.layoutMargins, top = max(8, new.coveredTop)
+            if abs(now.top - safe.top - top) > 0.5 || abs(now.bottom - safe.bottom - new.covered) > 0.5 {
+                view.layoutMargins = UIEdgeInsets(top: top, left: 8, bottom: new.covered, right: 8)
+            }
             #endif
             updateContours(view)
             if fitted != new.fitRequest, view.bounds.width > 50, view.bounds.height > 50 {
@@ -790,7 +796,7 @@ struct TrailMapCanvas {
             // MapKit cameras see 30° from top to bottom.
             var height = fitted.height
             #if os(iOS)
-            let hidden = parent.covered + view.safeAreaInsets.top + view.safeAreaInsets.bottom
+            let hidden = parent.covered + parent.coveredTop + view.safeAreaInsets.top + view.safeAreaInsets.bottom
             #else
             let hidden = 0.0
             #endif

@@ -67,12 +67,24 @@ struct CreditLink: View {
     }
 }
 
+/// Gray, or dark and bolder right on a map.
+struct SmallPrint: ViewModifier {
+    /// Nil for gray.
+    let ink: Color?
+
+    func body(content: Content) -> some View {
+        content.fontWeight(ink == nil ? nil : .medium).foregroundStyle(ink?.opacity(0.85) ?? .secondary)
+    }
+}
+
 /// Name and rating of the run or lift you tapped.
 struct TrailFeatureLabel: View {
     let feature: TrailFeature
     let convention: String
     /// Pass the terrain to show how high the run or lift is.
     var elevation: TrailElevation?
+    /// For print right on a map, where gray can't be read.
+    var ink: Color?
     @AppStorage("distanceUnit") private var unit: DistanceUnit = .miles
 
     var body: some View {
@@ -82,7 +94,7 @@ struct TrailFeatureLabel: View {
                 .overlay(Capsule().stroke(.white.opacity(0.8), lineWidth: 0.5))
             VStack(alignment: .leading, spacing: 1) {
                 Text(feature.title).font(.headline)
-                Text(feature.subtitle(convention: convention)).font(.caption).foregroundStyle(.secondary)
+                Text(feature.subtitle(convention: convention)).font(.caption).modifier(SmallPrint(ink: ink))
                 if let range = elevation?.range(of: feature), feature.points.count == 1 {
                     Text("Elevation \(unit.height(meters: range.lowerBound))").font(.caption.monospacedDigit())
                 } else if let range = elevation?.range(of: feature) {
