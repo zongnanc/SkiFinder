@@ -19,6 +19,8 @@ struct PhoneContentView: View {
     /// In the tracker, whether the map that fills the screen is dark. Nil without a map.
     @State private var nightMap: Bool?
     @State private var isSearchOpen = false
+    /// The pages open on top of the list.
+    @State private var pages = NavigationPath()
     /// Goes up when you tap the list's own button, to go back to the top.
     @State private var toTop = 0
     @FocusState private var isTyping: Bool
@@ -30,7 +32,7 @@ struct PhoneContentView: View {
     private var isSearching: Bool { !ResortQuery(searchText).isEmpty }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $pages) {
             ZStack {   // not a Group, which would make a new bottom bar, and close the keyboard, when the list changes
                 switch tab {
                 case .resorts: content.frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -54,6 +56,17 @@ struct PhoneContentView: View {
             .navigationDestination(for: TrailMaps.Entry.self) { PhoneTrailMapView(entry: $0) }
         }
         .onAppear { if locator.location == nil { locator.requestLocation() } }
+        // A visit to a resort ends the search. It clears once the page covers the list, so you never see it change.
+        .task(id: pages.isEmpty) {
+            guard isSearchOpen else { return }
+            if !pages.isEmpty { try? await Task.sleep(for: .seconds(0.7)) }
+            guard !Task.isCancelled else { return }
+            closeSearch()
+        }
+    }
+
+    private func closeSearch() {
+        searchText = ""; isTyping = false; isSearchOpen = false
     }
 
     // MARK: Bottom bar
@@ -67,8 +80,7 @@ struct PhoneContentView: View {
                     TextField("Resort, state or country", text: $searchText)
                         .focused($isTyping).autocorrectionDisabled().submitLabel(.search)
                     Button {
-                        searchText = ""; isTyping = false
-                        withAnimation(.snappy) { isSearchOpen = false }
+                        withAnimation(.snappy) { closeSearch() }
                     } label: { Image(systemName: "xmark.circle.fill").font(.title3).foregroundStyle(.secondary)
                         // The whole end of the bar, not just the small circle.
                         .frame(width: 56, height: 58).contentShape(Rectangle()) }
