@@ -253,13 +253,13 @@ struct TrailContours: Sendable {
 /// Draws the elevation lines. The fine ones appear as you zoom in.
 final class ContourOverlay: NSObject, MKOverlay {
     let contours: TrailContours
-    let onPhoto: Bool
+    /// Lighter lines, for dark snow.
+    var isNight = false
     var boundingMapRect: MKMapRect { contours.box }
     var coordinate: CLLocationCoordinate2D { MKMapPoint(x: contours.box.midX, y: contours.box.midY).coordinate }
 
-    init(_ contours: TrailContours, onPhoto: Bool) {
+    init(_ contours: TrailContours) {
         self.contours = contours
-        self.onPhoto = onPhoto
     }
 }
 
@@ -269,17 +269,29 @@ final class ContourRenderer: MKOverlayRenderer {
     /// Closer than this, the fine lines have their heights on them too.
     static let closeUp = 2.0
 
+    static func lowestRank(metersPerPoint: Double) -> Int { metersPerPoint < 5 ? 0 : metersPerPoint < farOut ? 1 : 2 }
+
+    static func color(strong: Bool, fade: Int, soft: Double = 1, isNight: Bool = false) -> PlatformColor {
+        (isNight ? PlatformColor(red: 0.58, green: 0.52, blue: 0.54, alpha: 1) : PlatformColor(red: 0.50, green: 0.33, blue: 0.17, alpha: 1))
+            .withAlphaComponent((strong ? 0.95 : 0.7) * [1, 0.6, 0.28][fade] * soft * (isNight ? 0.55 : 1))
+    }
+
+    static func width(strong: Bool) -> CGFloat { strong ? 1.5 : 0.8 }
+
     override func draw(_ mapRect: MKMapRect, zoomScale: MKZoomScale, in context: CGContext) {
         guard let overlay = overlay as? ContourOverlay else { return }
         let latitude = overlay.coordinate.latitude
         let metersPerPoint = MKMetersPerMapPointAtLatitude(latitude) / Double(zoomScale)
-        let lowest = metersPerPoint < 5 ? 0 : metersPerPoint < Self.farOut ? 1 : 2
+        let lowest = Self.lowestRank(metersPerPoint: metersPerPoint)
         let edge = 4 / Double(zoomScale)
         let area = mapRect.insetBy(dx: -edge, dy: -edge)
         let lines = overlay.contours.lines.filter { $0.rank >= lowest && $0.box.insetBy(dx: -1, dy: -1).intersects(area) }
-        let color = overlay.onPhoto ? PlatformColor(red: 1, green: 0.95, blue: 0.75, alpha: 1)
-                                    : PlatformColor(red: 0.50, green: 0.33, blue: 0.17, alpha: 1)
         context.setLineJoin(.round)
+        #if os(macOS)
+        let soft = 1.0
+        #else
+        let soft = Calm.ground(Calm.at(metersPerPoint))
+        #endif
         for strong in [false, true] {
             for fade in 0...2 {
                 let path = CGMutablePath()
@@ -288,8 +300,8 @@ final class ContourRenderer: MKOverlayRenderer {
                 }
                 guard !path.isEmpty else { continue }
                 context.addPath(path)
-                context.setStrokeColor(color.withAlphaComponent((strong ? 0.95 : 0.7) * [1, 0.6, 0.28][fade]).cgColor)
-                context.setLineWidth((strong ? 1.5 : 0.8) / zoomScale)
+                context.setStrokeColor(Self.color(strong: strong, fade: fade, soft: soft, isNight: overlay.isNight).cgColor)
+                context.setLineWidth(Self.width(strong: strong) * soft / zoomScale)
                 context.strokePath()
             }
         }

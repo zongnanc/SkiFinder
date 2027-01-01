@@ -12,12 +12,16 @@ struct Resort: Identifiable, Codable, Hashable {
     var ikon: Bool? = nil
     /// True when the resort is on the Epic Pass.
     var epic: Bool? = nil
+    /// Such as "America/Denver".
+    var timeZone: String? = nil
 
     var isIkon: Bool { ikon ?? false }
     var isEpic: Bool { epic ?? false }
 
     var id: String { "\(name)|\(latitude)|\(longitude)" }
     var location: CLLocation { CLLocation(latitude: latitude, longitude: longitude) }
+    /// The resort's own clock. In a list without time zones, about right from how far east it is.
+    var clock: TimeZone { timeZone.flatMap(TimeZone.init(identifier:)) ?? TimeZone(secondsFromGMT: Int((longitude / 15).rounded()) * 3600) ?? .current }
 }
 
 /// Loads the resort list. A list the user imported (saved in Application Support)

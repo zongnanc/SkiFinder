@@ -30,8 +30,10 @@ final class LocationManager: NSObject, ObservableObject {
         status == .denied || status == .restricted
     }
 
-    func requestLocation() {
+    /// `precise` is for telling whether you're at a resort. The list of resorts needs only a rough location.
+    func requestLocation(precise: Bool = false) {
         errorMessage = nil
+        manager.desiredAccuracy = precise ? kCLLocationAccuracyHundredMeters : kCLLocationAccuracyKilometer
         guard CLLocationManager.locationServicesEnabled() else {
             errorMessage = "Location Services are turned off. Turn them on in System Settings › Privacy & Security › Location Services."
             return

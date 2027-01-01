@@ -14,7 +14,7 @@ struct PhoneForecastView: View {
         List {
             if let entry = TrailMaps.entry(for: resort) {
                 Section {
-                    NavigationLink(value: entry) { Label("Trail Map", systemImage: "figure.skiing.downhill").font(.headline) }
+                    NavigationLink(value: entry) { Label("Resort Map", systemImage: "figure.skiing.downhill").font(.headline) }
                 }
             }
             if let days, !days.isEmpty {
@@ -32,8 +32,17 @@ struct PhoneForecastView: View {
                         }
                     }
                 }
-                Section("14-day forecast") {
+                Section {
                     ForEach(days) { day in PhoneDayRow(day: day, imperial: imperial) }
+                } header: {
+                    HStack {
+                        Text("14-day forecast")
+                        Spacer()
+                        InfoButton(title: "Forecast", notes: [
+                            InfoNote("ruler", "Snow depth is a model estimate near the base, not the resort's reported base."),
+                            InfoNote("snowflake", "The colors show the snow at the resort:"),
+                        ] + InfoNote.snowColors) { DataCredits(resorts: false) }
+                    }
                 }
                 Section {
                     ForEach(MapsApp.allCases) { app in
@@ -43,8 +52,6 @@ struct PhoneForecastView: View {
                             Label("Open in \(app.title)", systemImage: "map")
                         }
                     }
-                } footer: {
-                    Text("Weather data by Open-Meteo.com (CC BY 4.0). Snow depth is a model estimate near the base, not the resort's reported base.")
                 }
             } else {
                 HStack { Spacer(); ProgressView("Loading forecast…"); Spacer() }

@@ -5,56 +5,64 @@
   "country": "Australia",
   "latitude": -36.406,
   "longitude": 148.411,
-  "epic": true
+  "epic": true,
+  "timeZone": "Australia/Sydney"
  },
  {
   "name": "Thredbo",
   "region": "New South Wales",
   "country": "Australia",
   "latitude": -36.504,
-  "longitude": 148.306
+  "longitude": 148.306,
+  "timeZone": "Australia/Sydney"
  },
  {
   "name": "Kitzbühel",
   "region": "Tyrol",
   "country": "Austria",
   "latitude": 47.4467,
-  "longitude": 12.3914
+  "longitude": 12.3914,
+  "timeZone": "Europe/Vienna"
  },
  {
   "name": "St. Anton am Arlberg",
   "region": "Tyrol",
   "country": "Austria",
   "latitude": 47.1287,
-  "longitude": 10.264
+  "longitude": 10.264,
+  "timeZone": "Europe/Vienna"
  },
  {
   "name": "Canyon Ski Resort (Ski Red Deer)",
   "region": "Alberta",
   "country": "Canada",
   "latitude": 52.3047,
-  "longitude": -113.6828
+  "longitude": -113.6828,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Castle Mountain Resort",
   "region": "Alberta",
   "country": "Canada",
   "latitude": 49.3134,
-  "longitude": -114.4272
+  "longitude": -114.4272,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Fortress Mountain Resort",
   "region": "Alberta",
   "country": "Canada",
   "latitude": 50.8174,
-  "longitude": -115.2185
+  "longitude": -115.2185,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Hidden Valley Ski Resort",
   "region": "Alberta",
   "country": "Canada",
   "latitude": 49.6537,
-  "longitude": -110.265
+  "longitude": -110.265,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Lake Louise Ski Area",
@@ -62,21 +70,24 @@
   "country": "Canada",
   "latitude": 51.4527,
   "longitude": -116.1308,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Marmot Basin",
   "region": "Alberta",
   "country": "Canada",
   "latitude": 52.7963,
-  "longitude": -118.1058
+  "longitude": -118.1058,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Misery Mountain Ski Hill",
   "region": "Alberta",
   "country": "Canada",
   "latitude": 56.2258,
-  "longitude": -117.3107
+  "longitude": -117.3107,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Mt Norquay",
@@ -84,7 +95,8 @@
   "country": "Canada",
   "latitude": 51.1982,
   "longitude": -115.599,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Nakiska",
@@ -92,28 +104,32 @@
   "country": "Canada",
   "latitude": 50.9475,
   "longitude": -115.1689,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Vista Ridge",
   "region": "Alberta",
   "country": "Canada",
   "latitude": 56.6646,
-  "longitude": -111.1351
+  "longitude": -111.1351,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Whispering Pines",
   "region": "Alberta",
   "country": "Canada",
   "latitude": 56.6028,
-  "longitude": -119.3986
+  "longitude": -119.3986,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "WinSport (Canada Olympic Park)",
   "region": "Alberta",
   "country": "Canada",
   "latitude": 51.0797,
-  "longitude": -114.2158
+  "longitude": -114.2158,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Banff Sunshine Village",
@@ -121,21 +137,24 @@
   "country": "Canada",
   "latitude": 51.0894,
   "longitude": -115.7648,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Apex Mountain Resort",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 49.3844,
-  "longitude": -119.9179
+  "longitude": -119.9179,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Big White Ski Resort",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 49.7358,
-  "longitude": -118.9487
+  "longitude": -118.9487,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Cypress Mountain",
@@ -143,14 +162,16 @@
   "country": "Canada",
   "latitude": 49.3892,
   "longitude": -123.1893,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Fairmont Hot Springs",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 50.3375,
-  "longitude": -115.8207
+  "longitude": -115.8207,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Fernie Alpine Resort",
@@ -158,28 +179,32 @@
   "country": "Canada",
   "latitude": 49.4563,
   "longitude": -115.1022,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Grouse Mountain",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 49.3804,
-  "longitude": -123.075
+  "longitude": -123.075,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Harper Mountain",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 50.7221,
-  "longitude": -120.1335
+  "longitude": -120.1335,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Hudson Bay Mountain",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 54.7702,
-  "longitude": -127.2615
+  "longitude": -127.2615,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Kicking Horse Resort",
@@ -187,7 +212,8 @@
   "country": "Canada",
   "latitude": 51.2869,
   "longitude": -117.0724,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Kimberley Alpine Resort",
@@ -195,42 +221,48 @@
   "country": "Canada",
   "latitude": 49.6864,
   "longitude": -116.0327,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Manning Park Resort",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 49.077,
-  "longitude": -120.8384
+  "longitude": -120.8384,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Mount Timothy",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 51.9082,
-  "longitude": -121.253
+  "longitude": -121.253,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Mount Washington Alpine Resort",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 49.7487,
-  "longitude": -125.2978
+  "longitude": -125.2978,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Mt Seymour",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 49.3711,
-  "longitude": -122.9451
+  "longitude": -122.9451,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Mt. Baldy Family Ski Area",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 49.153,
-  "longitude": -119.2353
+  "longitude": -119.2353,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Panorama Mountain Resort",
@@ -238,21 +270,24 @@
   "country": "Canada",
   "latitude": 50.4454,
   "longitude": -116.2236,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Edmonton"
  },
  {
   "name": "Powder King Mountain Resort",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 55.3689,
-  "longitude": -122.6284
+  "longitude": -122.6284,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Purden Ski Village",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 53.9004,
-  "longitude": -121.8847
+  "longitude": -121.8847,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Red Mountain Resort",
@@ -260,7 +295,8 @@
   "country": "Canada",
   "latitude": 49.1064,
   "longitude": -117.8411,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Revelstoke Mountain Resort",
@@ -268,21 +304,24 @@
   "country": "Canada",
   "latitude": 50.9631,
   "longitude": -118.119,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Sasquatch Mountain Resort",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 49.3814,
-  "longitude": -121.9441
+  "longitude": -121.9441,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Shames Mountain",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 54.4915,
-  "longitude": -128.9619
+  "longitude": -128.9619,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Silver Star Mountain Resort",
@@ -290,14 +329,16 @@
   "country": "Canada",
   "latitude": 50.3657,
   "longitude": -119.0516,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Ski Callaghan",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 50.1655,
-  "longitude": -123.1659
+  "longitude": -123.1659,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Sun Peaks Resort",
@@ -305,7 +346,8 @@
   "country": "Canada",
   "latitude": 50.8902,
   "longitude": -119.8946,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Whistler Blackcomb",
@@ -313,105 +355,120 @@
   "country": "Canada",
   "latitude": 50.0888,
   "longitude": -122.9419,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Whitewater Ski Resort",
   "region": "British Columbia",
   "country": "Canada",
   "latitude": 49.4395,
-  "longitude": -117.1568
+  "longitude": -117.1568,
+  "timeZone": "America/Vancouver"
  },
  {
   "name": "Asessippi Ski Area and Resort",
   "region": "Manitoba",
   "country": "Canada",
   "latitude": 50.9513,
-  "longitude": -101.3382
+  "longitude": -101.3382,
+  "timeZone": "America/Winnipeg"
  },
  {
   "name": "Crabbe Mountain",
   "region": "New Brunswick",
   "country": "Canada",
   "latitude": 46.1231,
-  "longitude": -67.1068
+  "longitude": -67.1068,
+  "timeZone": "America/Moncton"
  },
  {
   "name": "Mont Farlagne",
   "region": "New Brunswick",
   "country": "Canada",
   "latitude": 47.4105,
-  "longitude": -68.3865
+  "longitude": -68.3865,
+  "timeZone": "America/Moncton"
  },
  {
   "name": "Poley Mountain Ski Area",
   "region": "New Brunswick",
   "country": "Canada",
   "latitude": 45.6784,
-  "longitude": -65.38
+  "longitude": -65.38,
+  "timeZone": "America/Moncton"
  },
  {
   "name": "Sugarloaf Provincial Park",
   "region": "New Brunswick",
   "country": "Canada",
   "latitude": 47.9794,
-  "longitude": -66.6922
+  "longitude": -66.6922,
+  "timeZone": "America/Moncton"
  },
  {
   "name": "Marble Mountain",
   "region": "Newfoundland and Labrador",
   "country": "Canada",
   "latitude": 48.9421,
-  "longitude": -57.8284
+  "longitude": -57.8284,
+  "timeZone": "America/St_Johns"
  },
  {
   "name": "White Hills",
   "region": "Newfoundland and Labrador",
   "country": "Canada",
   "latitude": 48.1618,
-  "longitude": -54.0465
+  "longitude": -54.0465,
+  "timeZone": "America/St_Johns"
  },
  {
   "name": "Ben Eoin",
   "region": "Nova Scotia",
   "country": "Canada",
   "latitude": 45.9697,
-  "longitude": -60.4296
+  "longitude": -60.4296,
+  "timeZone": "America/Glace_Bay"
  },
  {
   "name": "Ski Cape Smokey",
   "region": "Nova Scotia",
   "country": "Canada",
   "latitude": 46.6244,
-  "longitude": -60.4255
+  "longitude": -60.4255,
+  "timeZone": "America/Glace_Bay"
  },
  {
   "name": "Ski Martock",
   "region": "Nova Scotia",
   "country": "Canada",
   "latitude": 44.9351,
-  "longitude": -64.1696
+  "longitude": -64.1696,
+  "timeZone": "America/Halifax"
  },
  {
   "name": "Ski Wentworth",
   "region": "Nova Scotia",
   "country": "Canada",
   "latitude": 45.6068,
-  "longitude": -63.5503
+  "longitude": -63.5503,
+  "timeZone": "America/Halifax"
  },
  {
   "name": "Antoine Mountain",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 46.365,
-  "longitude": -78.739
+  "longitude": -78.739,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Beaver Valley",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 44.3564,
-  "longitude": -80.5512
+  "longitude": -80.5512,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Blue Mountain Ski Resort",
@@ -419,126 +476,144 @@
   "country": "Canada",
   "latitude": 44.4982,
   "longitude": -80.3155,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Calabogie Peaks",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 45.2695,
-  "longitude": -76.7855
+  "longitude": -76.7855,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Hidden Valley Highlands Ski Area",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 45.3551,
-  "longitude": -79.1318
+  "longitude": -79.1318,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Kamiskotia",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 48.5368,
-  "longitude": -81.5412
+  "longitude": -81.5412,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Loch Lomond",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 48.2925,
-  "longitude": -89.3468
+  "longitude": -89.3468,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mansfield Ski Club",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 44.1988,
-  "longitude": -80.0573
+  "longitude": -80.0573,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mount Baldy",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 48.5256,
-  "longitude": -89.1283
+  "longitude": -89.1283,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mount Dufour",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 46.3875,
-  "longitude": -82.6349
+  "longitude": -82.6349,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mount St. Louis Moonstone",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 44.623,
-  "longitude": -79.6664
+  "longitude": -79.6664,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Terrain Park",
   "region": "Ontario",
   "country": "Canada",
   "latitude": 46.7668,
-  "longitude": -84.0449
+  "longitude": -84.0449,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Belle Neige",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.002,
-  "longitude": -74.22
+  "longitude": -74.22,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Bromont Montagne d'Expérience",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.2931,
-  "longitude": -72.6396
+  "longitude": -72.6396,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Camp Fortune",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.5107,
-  "longitude": -75.8479
+  "longitude": -75.8479,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Centre Vorlage",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.6449,
-  "longitude": -75.9371
+  "longitude": -75.9371,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Centre de Ski Le Relais",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.936,
-  "longitude": -71.2965
+  "longitude": -71.2965,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Centre de ski Mont Béchervaise",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.8378,
-  "longitude": -64.5448
+  "longitude": -64.5448,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Centre de ski Mont-Bélu",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.3215,
-  "longitude": -70.8329
+  "longitude": -70.8329,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Gallix",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 50.1753,
-  "longitude": -66.71
+  "longitude": -66.71,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Le Massif",
@@ -546,98 +621,112 @@
   "country": "Canada",
   "latitude": 47.2805,
   "longitude": -70.5924,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Le Valinouet",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.6551,
-  "longitude": -70.8938
+  "longitude": -70.8938,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Adstock",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.0311,
-  "longitude": -71.1929
+  "longitude": -71.1929,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Cascades Ski",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.5899,
-  "longitude": -75.846
+  "longitude": -75.846,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Grand-Fonds",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 47.7721,
-  "longitude": -70.1019
+  "longitude": -70.1019,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Habitant",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.8771,
-  "longitude": -74.1728
+  "longitude": -74.1728,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Kanasuta",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.179,
-  "longitude": -79.4031
+  "longitude": -79.4031,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Lac-Vert",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.3514,
-  "longitude": -71.6082
+  "longitude": -71.6082,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Orford",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.3139,
-  "longitude": -72.229
+  "longitude": -72.229,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Orignal",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.412,
-  "longitude": -70.5891
+  "longitude": -70.5891,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Rigaud",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.4659,
-  "longitude": -74.335
+  "longitude": -74.335,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Ste. Marie",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.9398,
-  "longitude": -75.8672
+  "longitude": -75.8672,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Sutton",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.1047,
-  "longitude": -72.5617
+  "longitude": -72.5617,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont Ti-Basse",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 49.2883,
-  "longitude": -68.1717
+  "longitude": -68.1717,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Tremblant",
@@ -645,7 +734,8 @@
   "country": "Canada",
   "latitude": 46.2173,
   "longitude": -74.5726,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Mont-Sainte-Anne",
@@ -653,147 +743,168 @@
   "country": "Canada",
   "latitude": 47.0867,
   "longitude": -70.9245,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Owl's Head",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.0717,
-  "longitude": -72.2954
+  "longitude": -72.2954,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Parc du Mont-Comi",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.4681,
-  "longitude": -68.1952
+  "longitude": -68.1952,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Parc du Mont-Saint-Mathieu",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.1525,
-  "longitude": -69.0044
+  "longitude": -69.0044,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Pin Rouge",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.3189,
-  "longitude": -65.7196
+  "longitude": -65.7196,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski Chantecler",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.9572,
-  "longitude": -74.1719
+  "longitude": -74.1719,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski Garceau",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.339,
-  "longitude": -74.2141
+  "longitude": -74.2141,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski La Réserve",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.282,
-  "longitude": -74.1869
+  "longitude": -74.1869,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski La Tuque",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 47.433,
-  "longitude": -72.7723
+  "longitude": -72.7723,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski Mont Avalanche",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.9676,
-  "longitude": -74.3475
+  "longitude": -74.3475,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski Mont Blanc",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.1033,
-  "longitude": -74.4884
+  "longitude": -74.4884,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski Mont Gabriel",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.9195,
-  "longitude": -74.1558
+  "longitude": -74.1558,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski Montcalm",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.0408,
-  "longitude": -73.8147
+  "longitude": -73.8147,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski Morin Heights",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.8991,
-  "longitude": -74.274
+  "longitude": -74.274,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski Saint-Bruno",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.5558,
-  "longitude": -73.3317
+  "longitude": -73.3317,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Ski de fond Mont-Tremblant",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.1768,
-  "longitude": -74.5723
+  "longitude": -74.5723,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Sommet Edelweiss",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.6415,
-  "longitude": -75.8501
+  "longitude": -75.8501,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Sommet Olympia",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.9152,
-  "longitude": -74.118
+  "longitude": -74.118,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Sommet Saint-Sauveur",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.8815,
-  "longitude": -74.1433
+  "longitude": -74.1433,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Station de ski Mont-Édouard",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.1628,
-  "longitude": -70.2903
+  "longitude": -70.2903,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Station du Mont Gleason",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 45.9286,
-  "longitude": -71.9575
+  "longitude": -71.9575,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Station touristique Stoneham",
@@ -801,154 +912,176 @@
   "country": "Canada",
   "latitude": 47.0297,
   "longitude": -71.3931,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Station touristique Val Saint-Côme",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.2754,
-  "longitude": -73.8762
+  "longitude": -73.8762,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Station touristique du Massif du Sud",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.6138,
-  "longitude": -70.4868
+  "longitude": -70.4868,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Val Neigette",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.3625,
-  "longitude": -68.4783
+  "longitude": -68.4783,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Val-d'Irène",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 48.4772,
-  "longitude": -67.5791
+  "longitude": -67.5791,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Vallee du Parc",
   "region": "Quebec",
   "country": "Canada",
   "latitude": 46.615,
-  "longitude": -72.8004
+  "longitude": -72.8004,
+  "timeZone": "America/Toronto"
  },
  {
   "name": "Table Mountain Regional Park",
   "region": "Saskatchewan",
   "country": "Canada",
   "latitude": 52.8122,
-  "longitude": -108.6041
+  "longitude": -108.6041,
+  "timeZone": "America/Swift_Current"
  },
  {
   "name": "Mount Sima",
   "region": "Yukon",
   "country": "Canada",
   "latitude": 60.6087,
-  "longitude": -135.0573
+  "longitude": -135.0573,
+  "timeZone": "America/Whitehorse"
  },
  {
   "name": "Valle Nevado",
   "region": "Santiago",
   "country": "Chile",
   "latitude": -33.357,
-  "longitude": -70.249
+  "longitude": -70.249,
+  "timeZone": "America/Santiago"
  },
  {
   "name": "Portillo",
   "region": "Valparaíso",
   "country": "Chile",
   "latitude": -32.835,
-  "longitude": -70.13
+  "longitude": -70.13,
+  "timeZone": "America/Santiago"
  },
  {
   "name": "Wanlong",
   "region": "Hebei",
   "country": "China",
   "latitude": 40.96,
-  "longitude": 115.4
+  "longitude": 115.4,
+  "timeZone": "Asia/Shanghai"
  },
  {
   "name": "Chamonix",
   "region": "Haute-Savoie",
   "country": "France",
   "latitude": 45.9237,
-  "longitude": 6.8694
+  "longitude": 6.8694,
+  "timeZone": "Europe/Paris"
  },
  {
   "name": "Courchevel",
   "region": "Savoie",
   "country": "France",
   "latitude": 45.4154,
-  "longitude": 6.6343
+  "longitude": 6.6343,
+  "timeZone": "Europe/Paris"
  },
  {
   "name": "Val d'Isère",
   "region": "Savoie",
   "country": "France",
   "latitude": 45.4485,
-  "longitude": 6.9806
+  "longitude": 6.9806,
+  "timeZone": "Europe/Paris"
  },
  {
   "name": "Cortina d'Ampezzo",
   "region": "Veneto",
   "country": "Italy",
   "latitude": 46.5405,
-  "longitude": 12.1357
+  "longitude": 12.1357,
+  "timeZone": "Europe/Rome"
  },
  {
   "name": "Niseko United",
   "region": "Hokkaido",
   "country": "Japan",
   "latitude": 42.8048,
-  "longitude": 140.6874
+  "longitude": 140.6874,
+  "timeZone": "Asia/Tokyo"
  },
  {
   "name": "Hakuba Valley",
   "region": "Nagano",
   "country": "Japan",
   "latitude": 36.6983,
-  "longitude": 137.8619
+  "longitude": 137.8619,
+  "timeZone": "Asia/Tokyo"
  },
  {
   "name": "Mt Hutt",
   "region": "Canterbury",
   "country": "New Zealand",
   "latitude": -43.47,
-  "longitude": 171.53
+  "longitude": 171.53,
+  "timeZone": "Pacific/Auckland"
  },
  {
   "name": "Yongpyong",
   "region": "Gangwon",
   "country": "South Korea",
   "latitude": 37.644,
-  "longitude": 128.68
+  "longitude": 128.68,
+  "timeZone": "Asia/Seoul"
  },
  {
   "name": "St. Moritz",
   "region": "Graubünden",
   "country": "Switzerland",
   "latitude": 46.4908,
-  "longitude": 9.8355
+  "longitude": 9.8355,
+  "timeZone": "Europe/Zurich"
  },
  {
   "name": "Verbier",
   "region": "Valais",
   "country": "Switzerland",
   "latitude": 46.096,
-  "longitude": 7.2286
+  "longitude": 7.2286,
+  "timeZone": "Europe/Zurich"
  },
  {
   "name": "Zermatt",
   "region": "Valais",
   "country": "Switzerland",
   "latitude": 46.0207,
-  "longitude": 7.7491
+  "longitude": 7.7491,
+  "timeZone": "Europe/Zurich"
  },
  {
   "name": "Alyeska Resort",
@@ -956,119 +1089,136 @@
   "country": "USA",
   "latitude": 60.9616,
   "longitude": -149.0863,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Anchorage"
  },
  {
   "name": "Arctic Valley Ski Area",
   "region": "Alaska",
   "country": "USA",
   "latitude": 61.246,
-  "longitude": -149.521
+  "longitude": -149.521,
+  "timeZone": "America/Anchorage"
  },
  {
   "name": "Birch Hill Ski and Snowboard Area",
   "region": "Alaska",
   "country": "USA",
   "latitude": 64.8606,
-  "longitude": -147.6246
+  "longitude": -147.6246,
+  "timeZone": "America/Anchorage"
  },
  {
   "name": "Eaglecrest Ski Area",
   "region": "Alaska",
   "country": "USA",
   "latitude": 58.2659,
-  "longitude": -134.5087
+  "longitude": -134.5087,
+  "timeZone": "America/Juneau"
  },
  {
   "name": "Mount Eyak Ski Area",
   "region": "Alaska",
   "country": "USA",
   "latitude": 60.5517,
-  "longitude": -145.7399
+  "longitude": -145.7399,
+  "timeZone": "America/Anchorage"
  },
  {
   "name": "Ski Land (Mt Aurora)",
   "region": "Alaska",
   "country": "USA",
   "latitude": 65.0458,
-  "longitude": -147.4099
+  "longitude": -147.4099,
+  "timeZone": "America/Anchorage"
  },
  {
   "name": "Arizona Snowbowl",
   "region": "Arizona",
   "country": "USA",
   "latitude": 35.3292,
-  "longitude": -111.698
+  "longitude": -111.698,
+  "timeZone": "America/Phoenix"
  },
  {
   "name": "Mount Lemmon Ski Valley",
   "region": "Arizona",
   "country": "USA",
   "latitude": 32.4457,
-  "longitude": -110.7805
+  "longitude": -110.7805,
+  "timeZone": "America/Phoenix"
  },
  {
   "name": "Sunrise Park Resort",
   "region": "Arizona",
   "country": "USA",
   "latitude": 33.9555,
-  "longitude": -109.5669
+  "longitude": -109.5669,
+  "timeZone": "America/Phoenix"
  },
  {
   "name": "Alta Sierra Ski Resort",
   "region": "California",
   "country": "USA",
   "latitude": 35.71,
-  "longitude": -118.5593
+  "longitude": -118.5593,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Badger Pass Ski Area",
   "region": "California",
   "country": "USA",
   "latitude": 37.6592,
-  "longitude": -119.6623
+  "longitude": -119.6623,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Bear Valley",
   "region": "California",
   "country": "USA",
   "latitude": 38.4826,
-  "longitude": -120.0503
+  "longitude": -120.0503,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Boreal Mountain Resort",
   "region": "California",
   "country": "USA",
   "latitude": 39.3314,
-  "longitude": -120.3481
+  "longitude": -120.3481,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "China Peak Mountain Resort",
   "region": "California",
   "country": "USA",
   "latitude": 37.2264,
-  "longitude": -119.1581
+  "longitude": -119.1581,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Dodge Ridge Ski Area",
   "region": "California",
   "country": "USA",
   "latitude": 38.1899,
-  "longitude": -119.9393
+  "longitude": -119.9393,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Donner Ski Ranch",
   "region": "California",
   "country": "USA",
   "latitude": 39.3213,
-  "longitude": -120.3371
+  "longitude": -120.3371,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Homewood Ski Area",
   "region": "California",
   "country": "USA",
   "latitude": 39.0782,
-  "longitude": -120.1691
+  "longitude": -120.1691,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "June Mountain",
@@ -1076,7 +1226,8 @@
   "country": "USA",
   "latitude": 37.7537,
   "longitude": -119.0757,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Kirkwood Mountain Resort",
@@ -1084,7 +1235,8 @@
   "country": "USA",
   "latitude": 38.679,
   "longitude": -120.0674,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mammoth Mountain",
@@ -1092,28 +1244,32 @@
   "country": "USA",
   "latitude": 37.6444,
   "longitude": -119.0088,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mountain High",
   "region": "California",
   "country": "USA",
   "latitude": 34.3701,
-  "longitude": -117.6895
+  "longitude": -117.6895,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mt. Baldy",
   "region": "California",
   "country": "USA",
   "latitude": 34.2724,
-  "longitude": -117.6102
+  "longitude": -117.6102,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mt. Shasta Ski Park",
   "region": "California",
   "country": "USA",
   "latitude": 41.3273,
-  "longitude": -122.2008
+  "longitude": -122.2008,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Northstar at Tahoe Resort",
@@ -1121,7 +1277,8 @@
   "country": "USA",
   "latitude": 39.2631,
   "longitude": -120.1331,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Palisades Tahoe Alpine Meadows",
@@ -1129,7 +1286,8 @@
   "country": "USA",
   "latitude": 39.1556,
   "longitude": -120.2378,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Palisades Tahoe Olympic Valley",
@@ -1137,7 +1295,8 @@
   "country": "USA",
   "latitude": 39.1934,
   "longitude": -120.2454,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Sierra-at-Tahoe Ski Resort",
@@ -1145,7 +1304,8 @@
   "country": "USA",
   "latitude": 38.7974,
   "longitude": -120.0768,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Big Bear (Snow Summit)",
@@ -1153,7 +1313,8 @@
   "country": "USA",
   "latitude": 34.2276,
   "longitude": -116.8905,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Snow Valley Mountain Resort",
@@ -1161,28 +1322,32 @@
   "country": "USA",
   "latitude": 34.2145,
   "longitude": -117.0363,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Soda Springs",
   "region": "California",
   "country": "USA",
   "latitude": 39.3192,
-  "longitude": -120.3842
+  "longitude": -120.3842,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Sugar Bowl Resort",
   "region": "California",
   "country": "USA",
   "latitude": 39.3002,
-  "longitude": -120.335
+  "longitude": -120.335,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Tahoe Donner Downhill Ski Area",
   "region": "California",
   "country": "USA",
   "latitude": 39.351,
-  "longitude": -120.2633
+  "longitude": -120.2633,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Heavenly Mountain Resort",
@@ -1190,7 +1355,8 @@
   "country": "USA",
   "latitude": 38.9375,
   "longitude": -119.9108,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Arapahoe Basin",
@@ -1198,7 +1364,8 @@
   "country": "USA",
   "latitude": 39.6315,
   "longitude": -105.8771,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Aspen Highlands",
@@ -1206,7 +1373,8 @@
   "country": "USA",
   "latitude": 39.1637,
   "longitude": -106.8616,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Aspen Mountain",
@@ -1214,7 +1382,8 @@
   "country": "USA",
   "latitude": 39.1656,
   "longitude": -106.8193,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Aspen Snowmass",
@@ -1222,7 +1391,8 @@
   "country": "USA",
   "latitude": 39.1984,
   "longitude": -106.9499,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Beaver Creek Resort (Arrowhead Mountain)",
@@ -1230,7 +1400,8 @@
   "country": "USA",
   "latitude": 39.6045,
   "longitude": -106.5296,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Breckenridge Ski Resort",
@@ -1238,7 +1409,8 @@
   "country": "USA",
   "latitude": 39.4723,
   "longitude": -106.0657,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Buttermilk",
@@ -1246,7 +1418,8 @@
   "country": "USA",
   "latitude": 39.1923,
   "longitude": -106.8701,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Copper Mountain",
@@ -1254,7 +1427,8 @@
   "country": "USA",
   "latitude": 39.4915,
   "longitude": -106.1584,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Crested Butte Mountain Resort",
@@ -1262,14 +1436,16 @@
   "country": "USA",
   "latitude": 38.8994,
   "longitude": -106.9498,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Echo Mountain",
   "region": "Colorado",
   "country": "USA",
   "latitude": 39.6855,
-  "longitude": -105.5204
+  "longitude": -105.5204,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Eldora",
@@ -1277,28 +1453,32 @@
   "country": "USA",
   "latitude": 39.9397,
   "longitude": -105.592,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Granby Ranch",
   "region": "Colorado",
   "country": "USA",
   "latitude": 40.0367,
-  "longitude": -105.9048
+  "longitude": -105.9048,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Hesperus Ski Area",
   "region": "Colorado",
   "country": "USA",
   "latitude": 37.2968,
-  "longitude": -108.0573
+  "longitude": -108.0573,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Howelson Hill Ski Area",
   "region": "Colorado",
   "country": "USA",
   "latitude": 40.4835,
-  "longitude": -106.8397
+  "longitude": -106.8397,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Keystone",
@@ -1306,49 +1486,56 @@
   "country": "USA",
   "latitude": 39.5833,
   "longitude": -105.9338,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Loveland Basin Ski Area",
   "region": "Colorado",
   "country": "USA",
   "latitude": 39.6778,
-  "longitude": -105.9092
+  "longitude": -105.9092,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Monarch Mountain",
   "region": "Colorado",
   "country": "USA",
   "latitude": 38.5168,
-  "longitude": -106.3444
+  "longitude": -106.3444,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Powderhorn",
   "region": "Colorado",
   "country": "USA",
   "latitude": 39.0606,
-  "longitude": -108.1522
+  "longitude": -108.1522,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Purgatory Resort",
   "region": "Colorado",
   "country": "USA",
   "latitude": 37.625,
-  "longitude": -107.8254
+  "longitude": -107.8254,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Silverton Mountain",
   "region": "Colorado",
   "country": "USA",
   "latitude": 37.8773,
-  "longitude": -107.6562
+  "longitude": -107.6562,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Ski Cooper",
   "region": "Colorado",
   "country": "USA",
   "latitude": 39.3559,
-  "longitude": -106.2889
+  "longitude": -106.2889,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Steamboat Ski Resort",
@@ -1356,14 +1543,16 @@
   "country": "USA",
   "latitude": 40.461,
   "longitude": -106.7769,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Sunlight Mountain Resort",
   "region": "Colorado",
   "country": "USA",
   "latitude": 39.3942,
-  "longitude": -107.339
+  "longitude": -107.339,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Telluride Ski Area",
@@ -1371,7 +1560,8 @@
   "country": "USA",
   "latitude": 37.9197,
   "longitude": -107.8348,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Vail",
@@ -1379,7 +1569,8 @@
   "country": "USA",
   "latitude": 39.6238,
   "longitude": -106.3655,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Winter Park Resort",
@@ -1387,84 +1578,96 @@
   "country": "USA",
   "latitude": 39.866,
   "longitude": -105.7808,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Wolf Creek Ski Area",
   "region": "Colorado",
   "country": "USA",
   "latitude": 37.4632,
-  "longitude": -106.7905
+  "longitude": -106.7905,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Mohawk Mountain Ski Area",
   "region": "Connecticut",
   "country": "USA",
   "latitude": 41.8361,
-  "longitude": -73.3079
+  "longitude": -73.3079,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Mount Southington Ski Area",
   "region": "Connecticut",
   "country": "USA",
   "latitude": 41.5813,
-  "longitude": -72.9278
+  "longitude": -72.9278,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Powder Ridge Ski Area",
   "region": "Connecticut",
   "country": "USA",
   "latitude": 41.502,
-  "longitude": -72.7383
+  "longitude": -72.7383,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Ski Sundown",
   "region": "Connecticut",
   "country": "USA",
   "latitude": 41.8829,
-  "longitude": -72.9467
+  "longitude": -72.9467,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Bogus Basin Mountain Recreation Area",
   "region": "Idaho",
   "country": "USA",
   "latitude": 43.7703,
-  "longitude": -116.0932
+  "longitude": -116.0932,
+  "timeZone": "America/Boise"
  },
  {
   "name": "Brundage Mountain",
   "region": "Idaho",
   "country": "USA",
   "latitude": 44.9998,
-  "longitude": -116.1438
+  "longitude": -116.1438,
+  "timeZone": "America/Boise"
  },
  {
   "name": "Kelly Canyon Ski Resort",
   "region": "Idaho",
   "country": "USA",
   "latitude": 43.6408,
-  "longitude": -111.6222
+  "longitude": -111.6222,
+  "timeZone": "America/Boise"
  },
  {
   "name": "Magic Mountain Resort",
   "region": "Idaho",
   "country": "USA",
   "latitude": 42.1861,
-  "longitude": -114.2855
+  "longitude": -114.2855,
+  "timeZone": "America/Boise"
  },
  {
   "name": "Pebble Creek",
   "region": "Idaho",
   "country": "USA",
   "latitude": 42.7738,
-  "longitude": -112.1517
+  "longitude": -112.1517,
+  "timeZone": "America/Boise"
  },
  {
   "name": "Pomerelle Mountain Resort",
   "region": "Idaho",
   "country": "USA",
   "latitude": 42.3143,
-  "longitude": -113.6112
+  "longitude": -113.6112,
+  "timeZone": "America/Boise"
  },
  {
   "name": "Schweitzer Mountain Resort",
@@ -1472,21 +1675,24 @@
   "country": "USA",
   "latitude": 48.3866,
   "longitude": -116.6195,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Silver Mountain Resort",
   "region": "Idaho",
   "country": "USA",
   "latitude": 47.5054,
-  "longitude": -116.1314
+  "longitude": -116.1314,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Soldier Mountain Ski Area",
   "region": "Idaho",
   "country": "USA",
   "latitude": 43.489,
-  "longitude": -114.8383
+  "longitude": -114.8383,
+  "timeZone": "America/Boise"
  },
  {
   "name": "Sun Valley - Bald Mountain",
@@ -1494,7 +1700,8 @@
   "country": "USA",
   "latitude": 43.6675,
   "longitude": -114.3912,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Boise"
  },
  {
   "name": "Sun Valley - Dollar Mountain",
@@ -1502,98 +1709,112 @@
   "country": "USA",
   "latitude": 43.6834,
   "longitude": -114.3431,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Boise"
  },
  {
   "name": "Tamarack Resort",
   "region": "Idaho",
   "country": "USA",
   "latitude": 44.6804,
-  "longitude": -116.1377
+  "longitude": -116.1377,
+  "timeZone": "America/Boise"
  },
  {
   "name": "Lookout Pass",
   "region": "Idaho/Montana",
   "country": "USA",
   "latitude": 47.4518,
-  "longitude": -115.7159
+  "longitude": -115.7159,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Lost Trail",
   "region": "Idaho/Montana",
   "country": "USA",
   "latitude": 45.6962,
-  "longitude": -113.9558
+  "longitude": -113.9558,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Chestnut Mountain Resort",
   "region": "Illinois",
   "country": "USA",
   "latitude": 42.3179,
-  "longitude": -90.3982
+  "longitude": -90.3982,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Perfect North Slopes",
   "region": "Indiana",
   "country": "USA",
   "latitude": 39.148,
-  "longitude": -84.8856
+  "longitude": -84.8856,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Sundown Mountain Resort",
   "region": "Iowa",
   "country": "USA",
   "latitude": 42.5167,
-  "longitude": -90.8227
+  "longitude": -90.8227,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Big Moose Mountain Ski Area",
   "region": "Maine",
   "country": "USA",
   "latitude": 45.4973,
-  "longitude": -69.7067
+  "longitude": -69.7067,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Big Rock Mountain",
   "region": "Maine",
   "country": "USA",
   "latitude": 46.5232,
-  "longitude": -67.8222
+  "longitude": -67.8222,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Black Mountain of Maine",
   "region": "Maine",
   "country": "USA",
   "latitude": 44.5812,
-  "longitude": -70.6211
+  "longitude": -70.6211,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Camden Snow Bowl",
   "region": "Maine",
   "country": "USA",
   "latitude": 44.2135,
-  "longitude": -69.1398
+  "longitude": -69.1398,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Mount Abram",
   "region": "Maine",
   "country": "USA",
   "latitude": 44.3747,
-  "longitude": -70.7103
+  "longitude": -70.7103,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Pleasant Mountain",
   "region": "Maine",
   "country": "USA",
   "latitude": 44.0512,
-  "longitude": -70.818
+  "longitude": -70.818,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Saddleback Mountain",
   "region": "Maine",
   "country": "USA",
   "latitude": 44.9425,
-  "longitude": -70.5244
+  "longitude": -70.5244,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Sugarloaf",
@@ -1601,7 +1822,8 @@
   "country": "USA",
   "latitude": 45.046,
   "longitude": -70.3147,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Sunday River",
@@ -1609,70 +1831,80 @@
   "country": "USA",
   "latitude": 44.4669,
   "longitude": -70.8744,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Wisp Resort",
   "region": "Maryland",
   "country": "USA",
   "latitude": 39.5485,
-  "longitude": -79.3726
+  "longitude": -79.3726,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Berkshire East Ski Resort",
   "region": "Massachusetts",
   "country": "USA",
   "latitude": 42.6165,
-  "longitude": -72.8726
+  "longitude": -72.8726,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Bousquet Mountain",
   "region": "Massachusetts",
   "country": "USA",
   "latitude": 42.4153,
-  "longitude": -73.2792
+  "longitude": -73.2792,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Easton Ski Area",
   "region": "Massachusetts",
   "country": "USA",
   "latitude": 42.5399,
-  "longitude": -72.5956
+  "longitude": -72.5956,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Jiminy Peak Resort",
   "region": "Massachusetts",
   "country": "USA",
   "latitude": 42.5503,
-  "longitude": -73.2863
+  "longitude": -73.2863,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Ski Butternut",
   "region": "Massachusetts",
   "country": "USA",
   "latitude": 42.1787,
-  "longitude": -73.318
+  "longitude": -73.318,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Wachusett Mountain Ski Area",
   "region": "Massachusetts",
   "country": "USA",
   "latitude": 42.4956,
-  "longitude": -71.8868
+  "longitude": -71.8868,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Catamount Mountain Resort",
   "region": "Massachusetts/New York",
   "country": "USA",
   "latitude": 42.1655,
-  "longitude": -73.4764
+  "longitude": -73.4764,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Big Powderhorn Mountain Resort",
   "region": "Michigan",
   "country": "USA",
   "latitude": 46.5073,
-  "longitude": -90.0916
+  "longitude": -90.0916,
+  "timeZone": "America/Menominee"
  },
  {
   "name": "Snowriver Mountain Resort",
@@ -1680,7 +1912,8 @@
   "country": "USA",
   "latitude": 46.5037,
   "longitude": -89.9993,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Menominee"
  },
  {
   "name": "The Highlands (Boyne)",
@@ -1688,7 +1921,8 @@
   "country": "USA",
   "latitude": 45.4778,
   "longitude": -84.9367,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Boyne Mountain",
@@ -1696,84 +1930,96 @@
   "country": "USA",
   "latitude": 45.165,
   "longitude": -84.9435,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Caberfae Peaks",
   "region": "Michigan",
   "country": "USA",
   "latitude": 44.2418,
-  "longitude": -85.7188
+  "longitude": -85.7188,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Crystal Mountain",
   "region": "Michigan",
   "country": "USA",
   "latitude": 44.5225,
-  "longitude": -85.9954
+  "longitude": -85.9954,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Marquette Mountain",
   "region": "Michigan",
   "country": "USA",
   "latitude": 46.5083,
-  "longitude": -87.42
+  "longitude": -87.42,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Mont Ripley Ski Area",
   "region": "Michigan",
   "country": "USA",
   "latitude": 47.13,
-  "longitude": -88.5614
+  "longitude": -88.5614,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Mount Bohemia",
   "region": "Michigan",
   "country": "USA",
   "latitude": 47.3866,
-  "longitude": -88.0119
+  "longitude": -88.0119,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Nub's Nob",
   "region": "Michigan",
   "country": "USA",
   "latitude": 45.4686,
-  "longitude": -84.9056
+  "longitude": -84.9056,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Pine Mountain Ski Hill",
   "region": "Michigan",
   "country": "USA",
   "latitude": 45.836,
-  "longitude": -88.0862
+  "longitude": -88.0862,
+  "timeZone": "America/Menominee"
  },
  {
   "name": "Porcupine Mountains Winter Sports Complex",
   "region": "Michigan",
   "country": "USA",
   "latitude": 46.8146,
-  "longitude": -89.6551
+  "longitude": -89.6551,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Schuss Mountain",
   "region": "Michigan",
   "country": "USA",
   "latitude": 44.9438,
-  "longitude": -85.1355
+  "longitude": -85.1355,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Coffee Mill",
   "region": "Minnesota",
   "country": "USA",
   "latitude": 44.3605,
-  "longitude": -92.0426
+  "longitude": -92.0426,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Giants Ridge Resort",
   "region": "Minnesota",
   "country": "USA",
   "latitude": 47.5707,
-  "longitude": -92.3046
+  "longitude": -92.3046,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Lutsen Mountains",
@@ -1781,21 +2027,24 @@
   "country": "USA",
   "latitude": 47.6586,
   "longitude": -90.7193,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Spirit Mountain",
   "region": "Minnesota",
   "country": "USA",
   "latitude": 46.7138,
-  "longitude": -92.2141
+  "longitude": -92.2141,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Bear Paw Ski Bowl",
   "region": "Montana",
   "country": "USA",
   "latitude": 48.1622,
-  "longitude": -109.6766
+  "longitude": -109.6766,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Big Sky Resort",
@@ -1803,119 +2052,136 @@
   "country": "USA",
   "latitude": 45.2739,
   "longitude": -111.4195,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Blacktail Mountain Ski Area",
   "region": "Montana",
   "country": "USA",
   "latitude": 48.0229,
-  "longitude": -114.3735
+  "longitude": -114.3735,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Bridger Bowl",
   "region": "Montana",
   "country": "USA",
   "latitude": 45.818,
-  "longitude": -110.9123
+  "longitude": -110.9123,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Discovery Ski Area",
   "region": "Montana",
   "country": "USA",
   "latitude": 46.265,
-  "longitude": -113.2511
+  "longitude": -113.2511,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Great Divide Ski Area",
   "region": "Montana",
   "country": "USA",
   "latitude": 46.7521,
-  "longitude": -112.3269
+  "longitude": -112.3269,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Maverick Mountain Ski Area",
   "region": "Montana",
   "country": "USA",
   "latitude": 45.4341,
-  "longitude": -113.1277
+  "longitude": -113.1277,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Montana Snowbowl",
   "region": "Montana",
   "country": "USA",
   "latitude": 47.0204,
-  "longitude": -114.0037
+  "longitude": -114.0037,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Red Lodge Mountain",
   "region": "Montana",
   "country": "USA",
   "latitude": 45.1879,
-  "longitude": -109.3585
+  "longitude": -109.3585,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Showdown",
   "region": "Montana",
   "country": "USA",
   "latitude": 46.8361,
-  "longitude": -110.7084
+  "longitude": -110.7084,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Teton Pass Ski Resort",
   "region": "Montana",
   "country": "USA",
   "latitude": 47.9306,
-  "longitude": -112.8103
+  "longitude": -112.8103,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Turner Mountain",
   "region": "Montana",
   "country": "USA",
   "latitude": 48.6063,
-  "longitude": -115.6414
+  "longitude": -115.6414,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Whitefish Mountain Resort",
   "region": "Montana",
   "country": "USA",
   "latitude": 48.4946,
-  "longitude": -114.3449
+  "longitude": -114.3449,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Diamond Peak",
   "region": "Nevada",
   "country": "USA",
   "latitude": 39.2536,
-  "longitude": -119.9161
+  "longitude": -119.9161,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Lee Canyon",
   "region": "Nevada",
   "country": "USA",
   "latitude": 36.3014,
-  "longitude": -115.6779
+  "longitude": -115.6779,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mount Rose Ski Tahoe",
   "region": "Nevada",
   "country": "USA",
   "latitude": 39.3207,
-  "longitude": -119.8844
+  "longitude": -119.8844,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Sky Tavern",
   "region": "Nevada",
   "country": "USA",
   "latitude": 39.3345,
-  "longitude": -119.8769
+  "longitude": -119.8769,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Snobowl Bike and Ski area",
   "region": "Nevada",
   "country": "USA",
   "latitude": 40.9084,
-  "longitude": -115.8598
+  "longitude": -115.8598,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Attitash Mountain Resort",
@@ -1923,35 +2189,40 @@
   "country": "USA",
   "latitude": 44.0766,
   "longitude": -71.2355,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Black Mountain",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 44.1721,
-  "longitude": -71.1664
+  "longitude": -71.1664,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Bretton Woods Ski Area",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 44.2544,
-  "longitude": -71.4642
+  "longitude": -71.4642,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Cannon Mountain",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 44.1728,
-  "longitude": -71.7031
+  "longitude": -71.7031,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Cranmore Mountain Resort",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 44.0596,
-  "longitude": -71.1025
+  "longitude": -71.1025,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Crotched Mountain Ski & Ride",
@@ -1959,28 +2230,32 @@
   "country": "USA",
   "latitude": 43.0118,
   "longitude": -71.8804,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Dartmouth Skiway",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 43.7857,
-  "longitude": -72.1013
+  "longitude": -72.1013,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Granite Gorge Ski Area",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 42.9688,
-  "longitude": -72.2124
+  "longitude": -72.2124,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Gunstock Recreation Area",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 43.5321,
-  "longitude": -71.3631
+  "longitude": -71.3631,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Loon Mountain Resort",
@@ -1988,7 +2263,8 @@
   "country": "USA",
   "latitude": 44.049,
   "longitude": -71.6366,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Mount Sunapee",
@@ -1996,42 +2272,48 @@
   "country": "USA",
   "latitude": 43.3308,
   "longitude": -72.0753,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Pats Peak",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 43.1582,
-  "longitude": -71.7959
+  "longitude": -71.7959,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Ragged Mountain Resort",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 43.4808,
-  "longitude": -71.844
+  "longitude": -71.844,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Tenney Mountain Resort",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 43.7456,
-  "longitude": -71.7684
+  "longitude": -71.7684,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Waterville Valley Resort",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 43.963,
-  "longitude": -71.5351
+  "longitude": -71.5351,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Whaleback Mountain",
   "region": "New Hampshire",
   "country": "USA",
   "latitude": 43.5986,
-  "longitude": -72.1835
+  "longitude": -72.1835,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Wildcat Mountain",
@@ -2039,77 +2321,88 @@
   "country": "USA",
   "latitude": 44.2599,
   "longitude": -71.2341,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Mountain Creek",
   "region": "New Jersey",
   "country": "USA",
   "latitude": 41.1833,
-  "longitude": -74.5163
+  "longitude": -74.5163,
+  "timeZone": "America/New_York"
  },
  {
   "name": "National Winter Activity Center",
   "region": "New Jersey",
   "country": "USA",
   "latitude": 41.1852,
-  "longitude": -74.4804
+  "longitude": -74.4804,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Angel Fire Resort",
   "region": "New Mexico",
   "country": "USA",
   "latitude": 36.3816,
-  "longitude": -105.2495
+  "longitude": -105.2495,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Pajarito Mountain",
   "region": "New Mexico",
   "country": "USA",
   "latitude": 35.8909,
-  "longitude": -106.3926
+  "longitude": -106.3926,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Red River Ski Area",
   "region": "New Mexico",
   "country": "USA",
   "latitude": 36.7008,
-  "longitude": -105.4087
+  "longitude": -105.4087,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Sandia Peak Ski Area",
   "region": "New Mexico",
   "country": "USA",
   "latitude": 35.2014,
-  "longitude": -106.4233
+  "longitude": -106.4233,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Sipapu Ski and Summer Resort",
   "region": "New Mexico",
   "country": "USA",
   "latitude": 36.1499,
-  "longitude": -105.5512
+  "longitude": -105.5512,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Ski Apache",
   "region": "New Mexico",
   "country": "USA",
   "latitude": 33.3943,
-  "longitude": -105.8012
+  "longitude": -105.8012,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Ski Cloudcroft",
   "region": "New Mexico",
   "country": "USA",
   "latitude": 32.9506,
-  "longitude": -105.7078
+  "longitude": -105.7078,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Ski Santa Fe, Santa Fe, Q38555",
   "region": "New Mexico",
   "country": "USA",
   "latitude": 35.7918,
-  "longitude": -105.7906
+  "longitude": -105.7906,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Taos Ski Valley",
@@ -2117,70 +2410,80 @@
   "country": "USA",
   "latitude": 36.5779,
   "longitude": -105.451,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Belleayre Mountain Ski Center",
   "region": "New York",
   "country": "USA",
   "latitude": 42.1282,
-  "longitude": -74.4885
+  "longitude": -74.4885,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Bristol Mountain Ski Resort",
   "region": "New York",
   "country": "USA",
   "latitude": 42.7422,
-  "longitude": -77.4096
+  "longitude": -77.4096,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Cockaigne Ski Resort",
   "region": "New York",
   "country": "USA",
   "latitude": 42.2644,
-  "longitude": -79.1665
+  "longitude": -79.1665,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Cortina Valley",
   "region": "New York",
   "country": "USA",
   "latitude": 42.1849,
-  "longitude": -74.1199
+  "longitude": -74.1199,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Gore Mountain",
   "region": "New York",
   "country": "USA",
   "latitude": 43.6815,
-  "longitude": -74.0164
+  "longitude": -74.0164,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Greek Peak Mountain Resort",
   "region": "New York",
   "country": "USA",
   "latitude": 42.5037,
-  "longitude": -76.1434
+  "longitude": -76.1434,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Holiday Mountain",
   "region": "New York",
   "country": "USA",
   "latitude": 41.6277,
-  "longitude": -74.6107
+  "longitude": -74.6107,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Holiday Valley",
   "region": "New York",
   "country": "USA",
   "latitude": 42.2598,
-  "longitude": -78.6737
+  "longitude": -78.6737,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Holimont",
   "region": "New York",
   "country": "USA",
   "latitude": 42.2706,
-  "longitude": -78.6869
+  "longitude": -78.6869,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Hunter Mountain",
@@ -2188,196 +2491,224 @@
   "country": "USA",
   "latitude": 42.2019,
   "longitude": -74.2184,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Kissing Bridge",
   "region": "New York",
   "country": "USA",
   "latitude": 42.6006,
-  "longitude": -78.6572
+  "longitude": -78.6572,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Labrador Mountain",
   "region": "New York",
   "country": "USA",
   "latitude": 42.7384,
-  "longitude": -76.0362
+  "longitude": -76.0362,
+  "timeZone": "America/New_York"
  },
  {
   "name": "McCauley Mountain Ski Area",
   "region": "New York",
   "country": "USA",
   "latitude": 43.6972,
-  "longitude": -74.9638
+  "longitude": -74.9638,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Oak Mountain Ski Center",
   "region": "New York",
   "country": "USA",
   "latitude": 43.5172,
-  "longitude": -74.3622
+  "longitude": -74.3622,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Peek'n Peak Ski Area",
   "region": "New York",
   "country": "USA",
   "latitude": 42.0641,
-  "longitude": -79.7402
+  "longitude": -79.7402,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Plattekill Mountain Ski Area",
   "region": "New York",
   "country": "USA",
   "latitude": 42.29,
-  "longitude": -74.6507
+  "longitude": -74.6507,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Royal Mountain",
   "region": "New York",
   "country": "USA",
   "latitude": 43.0836,
-  "longitude": -74.5071
+  "longitude": -74.5071,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Snow Ridge",
   "region": "New York",
   "country": "USA",
   "latitude": 43.6398,
-  "longitude": -75.4206
+  "longitude": -75.4206,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Song Mountain Resort",
   "region": "New York",
   "country": "USA",
   "latitude": 42.7716,
-  "longitude": -76.1605
+  "longitude": -76.1605,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Swain Ski & Snowboard Resort",
   "region": "New York",
   "country": "USA",
   "latitude": 42.4731,
-  "longitude": -77.855
+  "longitude": -77.855,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Thunder Ridge",
   "region": "New York",
   "country": "USA",
   "latitude": 41.5083,
-  "longitude": -73.581
+  "longitude": -73.581,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Titus Mountain",
   "region": "New York",
   "country": "USA",
   "latitude": 44.7566,
-  "longitude": -74.24
+  "longitude": -74.24,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Victor Constant Ski Area",
   "region": "New York",
   "country": "USA",
   "latitude": 41.3931,
-  "longitude": -73.982
+  "longitude": -73.982,
+  "timeZone": "America/New_York"
  },
  {
   "name": "West Mountain Ski Resort",
   "region": "New York",
   "country": "USA",
   "latitude": 43.2896,
-  "longitude": -73.73
+  "longitude": -73.73,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Whiteface Mountain Ski Center",
   "region": "New York",
   "country": "USA",
   "latitude": 44.3739,
-  "longitude": -73.8779
+  "longitude": -73.8779,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Willard Mountain",
   "region": "New York",
   "country": "USA",
   "latitude": 43.0216,
-  "longitude": -73.5202
+  "longitude": -73.5202,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Windham Mountain Club",
   "region": "New York",
   "country": "USA",
   "latitude": 42.2925,
-  "longitude": -74.2584
+  "longitude": -74.2584,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Woods Valley",
   "region": "New York",
   "country": "USA",
   "latitude": 43.2991,
-  "longitude": -75.3803
+  "longitude": -75.3803,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Beech Mountain Resort",
   "region": "North Carolina",
   "country": "USA",
   "latitude": 36.1889,
-  "longitude": -81.8795
+  "longitude": -81.8795,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Cataloochee Ski Area",
   "region": "North Carolina",
   "country": "USA",
   "latitude": 35.5587,
-  "longitude": -83.0896
+  "longitude": -83.0896,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Hatley Pointe",
   "region": "North Carolina",
   "country": "USA",
   "latitude": 35.9502,
-  "longitude": -82.5097
+  "longitude": -82.5097,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Sugar Mountain Resort",
   "region": "North Carolina",
   "country": "USA",
   "latitude": 36.1289,
-  "longitude": -81.8606
+  "longitude": -81.8606,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Frost Fire Park",
   "region": "North Dakota",
   "country": "USA",
   "latitude": 48.9112,
-  "longitude": -98.0678
+  "longitude": -98.0678,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Huff Hills Ski Resort",
   "region": "North Dakota",
   "country": "USA",
   "latitude": 46.6257,
-  "longitude": -100.7248
+  "longitude": -100.7248,
+  "timeZone": "America/North_Dakota/New_Salem"
  },
  {
   "name": "Anthony Lakes Mountain Resort",
   "region": "Oregon",
   "country": "USA",
   "latitude": 44.9612,
-  "longitude": -118.2409
+  "longitude": -118.2409,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Hoodoo Ski Area",
   "region": "Oregon",
   "country": "USA",
   "latitude": 44.4054,
-  "longitude": -121.8792
+  "longitude": -121.8792,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mount Ashland",
   "region": "Oregon",
   "country": "USA",
   "latitude": 42.0833,
-  "longitude": -122.712
+  "longitude": -122.712,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mt. Bachelor",
@@ -2385,56 +2716,64 @@
   "country": "USA",
   "latitude": 43.9939,
   "longitude": -121.6829,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mt. Hood Meadows Ski Resort",
   "region": "Oregon",
   "country": "USA",
   "latitude": 45.3352,
-  "longitude": -121.6618
+  "longitude": -121.6618,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mt. Hood Skibowl",
   "region": "Oregon",
   "country": "USA",
   "latitude": 45.2943,
-  "longitude": -121.7711
+  "longitude": -121.7711,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Timberline Lodge Ski Area",
   "region": "Oregon",
   "country": "USA",
   "latitude": 45.3232,
-  "longitude": -121.7167
+  "longitude": -121.7167,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Warner Canyon Ski Area",
   "region": "Oregon",
   "country": "USA",
   "latitude": 42.2333,
-  "longitude": -120.2963
+  "longitude": -120.2963,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Willamette Pass",
   "region": "Oregon",
   "country": "USA",
   "latitude": 43.6084,
-  "longitude": -122.0236
+  "longitude": -122.0236,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Bear Creek Mountain Resort Ski Slopes",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 40.4757,
-  "longitude": -75.6288
+  "longitude": -75.6288,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Big Bear Ski Resort",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 41.5242,
-  "longitude": -75.0235
+  "longitude": -75.0235,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Big Boulder Ski Resort Area",
@@ -2442,14 +2781,16 @@
   "country": "USA",
   "latitude": 41.0497,
   "longitude": -75.5995,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Blue Knob",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 40.294,
-  "longitude": -78.5576
+  "longitude": -78.5576,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Blue Mountain Resort",
@@ -2457,7 +2798,8 @@
   "country": "USA",
   "latitude": 40.8164,
   "longitude": -75.5118,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Camelback Mountain Resort",
@@ -2465,21 +2807,24 @@
   "country": "USA",
   "latitude": 41.048,
   "longitude": -75.3542,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Eagle Rock Ski Resort",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 40.9275,
-  "longitude": -76.1072
+  "longitude": -76.1072,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Elk Mountain Ski Resort",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 41.7224,
-  "longitude": -75.5573
+  "longitude": -75.5573,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Hidden Valley Resort",
@@ -2487,7 +2832,8 @@
   "country": "USA",
   "latitude": 40.0582,
   "longitude": -79.2528,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Jack Frost Mountain Resort",
@@ -2495,7 +2841,8 @@
   "country": "USA",
   "latitude": 41.1091,
   "longitude": -75.6517,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Laurel Mountain Ski Resort",
@@ -2503,7 +2850,8 @@
   "country": "USA",
   "latitude": 40.1663,
   "longitude": -79.1679,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Liberty Mountain Resort",
@@ -2511,21 +2859,24 @@
   "country": "USA",
   "latitude": 39.7591,
   "longitude": -77.3685,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Montage Mountain Ski Area",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 41.3535,
-  "longitude": -75.665
+  "longitude": -75.665,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Mount Pleasant of Edinboro",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 41.8515,
-  "longitude": -80.075
+  "longitude": -80.075,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Roundtop Mountain Resort",
@@ -2533,7 +2884,8 @@
   "country": "USA",
   "latitude": 40.1097,
   "longitude": -76.9241,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Seven Springs Mountain Resort",
@@ -2541,35 +2893,40 @@
   "country": "USA",
   "latitude": 40.0196,
   "longitude": -79.2978,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Shawnee Mountain",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 41.0363,
-  "longitude": -75.0809
+  "longitude": -75.0809,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Ski Sawmill Family Resort",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 41.5176,
-  "longitude": -77.2924
+  "longitude": -77.2924,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Spring Mountain Ski Area",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 40.2718,
-  "longitude": -75.4535
+  "longitude": -75.4535,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Tussey Mountain",
   "region": "Pennsylvania",
   "country": "USA",
   "latitude": 40.7684,
-  "longitude": -77.7526
+  "longitude": -77.7526,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Whitetail Resort",
@@ -2577,28 +2934,32 @@
   "country": "USA",
   "latitude": 39.7437,
   "longitude": -77.9377,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Deer Mountain Village",
   "region": "South Dakota",
   "country": "USA",
   "latitude": 44.3084,
-  "longitude": -103.8184
+  "longitude": -103.8184,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Terry Peak Ski Area",
   "region": "South Dakota",
   "country": "USA",
   "latitude": 44.3341,
-  "longitude": -103.8316
+  "longitude": -103.8316,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Ober Mountain",
   "region": "Tennessee",
   "country": "USA",
   "latitude": 35.7016,
-  "longitude": -83.5596
+  "longitude": -83.5596,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Alta Ski Area",
@@ -2606,21 +2967,24 @@
   "country": "USA",
   "latitude": 40.5734,
   "longitude": -111.6355,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Beaver Mountain",
   "region": "Utah",
   "country": "USA",
   "latitude": 41.9718,
-  "longitude": -111.5501
+  "longitude": -111.5501,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Brian Head Resort",
   "region": "Utah",
   "country": "USA",
   "latitude": 37.6892,
-  "longitude": -112.8461
+  "longitude": -112.8461,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Brighton Resort",
@@ -2628,14 +2992,16 @@
   "country": "USA",
   "latitude": 40.5946,
   "longitude": -111.582,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Cherry Peak Ski Area",
   "region": "Utah",
   "country": "USA",
   "latitude": 41.9252,
-  "longitude": -111.754
+  "longitude": -111.754,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Deer Valley Resort",
@@ -2643,28 +3009,32 @@
   "country": "USA",
   "latitude": 40.6277,
   "longitude": -111.4829,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Eagle Point",
   "region": "Utah",
   "country": "USA",
   "latitude": 38.3222,
-  "longitude": -112.378
+  "longitude": -112.378,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Mountain Green",
   "region": "Utah",
   "country": "USA",
   "latitude": 41.165,
-  "longitude": -111.7284
+  "longitude": -111.7284,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Nordic Valley Resort (Wolf Mountain)",
   "region": "Utah",
   "country": "USA",
   "latitude": 41.306,
-  "longitude": -111.8665
+  "longitude": -111.8665,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Park City Mountain Resort",
@@ -2672,14 +3042,16 @@
   "country": "USA",
   "latitude": 40.6569,
   "longitude": -111.5379,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Powder Mountain Ski Resort",
   "region": "Utah",
   "country": "USA",
   "latitude": 41.3755,
-  "longitude": -111.7621
+  "longitude": -111.7621,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Snowbasin Resort",
@@ -2687,7 +3059,8 @@
   "country": "USA",
   "latitude": 41.2008,
   "longitude": -111.8629,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Snowbird",
@@ -2695,7 +3068,8 @@
   "country": "USA",
   "latitude": 40.5715,
   "longitude": -111.641,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Solitude Mountain Resort",
@@ -2703,63 +3077,72 @@
   "country": "USA",
   "latitude": 40.6146,
   "longitude": -111.601,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Sundance Resort",
   "region": "Utah",
   "country": "USA",
   "latitude": 40.3813,
-  "longitude": -111.5893
+  "longitude": -111.5893,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Utah Olympic Park",
   "region": "Utah",
   "country": "USA",
   "latitude": 40.7112,
-  "longitude": -111.5619
+  "longitude": -111.5619,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Wasatch Peaks Ranch",
   "region": "Utah",
   "country": "USA",
   "latitude": 41.0968,
-  "longitude": -111.8303
+  "longitude": -111.8303,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Woodward",
   "region": "Utah",
   "country": "USA",
   "latitude": 40.7518,
-  "longitude": -111.5843
+  "longitude": -111.5843,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Bolton Valley Resort",
   "region": "Vermont",
   "country": "USA",
   "latitude": 44.4184,
-  "longitude": -72.8491
+  "longitude": -72.8491,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Bromley Mountain Ski Resort;Bromley Mountain",
   "region": "Vermont",
   "country": "USA",
   "latitude": 43.2201,
-  "longitude": -72.938
+  "longitude": -72.938,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Burke Mountain Resort",
   "region": "Vermont",
   "country": "USA",
   "latitude": 44.5819,
-  "longitude": -71.9057
+  "longitude": -71.9057,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Jay Peak Resort",
   "region": "Vermont",
   "country": "USA",
   "latitude": 44.9282,
-  "longitude": -72.5154
+  "longitude": -72.5154,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Killington Resort",
@@ -2767,28 +3150,32 @@
   "country": "USA",
   "latitude": 43.6125,
   "longitude": -72.7948,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Mad River Glen",
   "region": "Vermont",
   "country": "USA",
   "latitude": 44.1985,
-  "longitude": -72.9228
+  "longitude": -72.9228,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Magic Mountain Ski Area",
   "region": "Vermont",
   "country": "USA",
   "latitude": 43.1983,
-  "longitude": -72.7663
+  "longitude": -72.7663,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Middlebury College Snow Bowl",
   "region": "Vermont",
   "country": "USA",
   "latitude": 43.9319,
-  "longitude": -72.9554
+  "longitude": -72.9554,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Mount Snow",
@@ -2796,7 +3183,8 @@
   "country": "USA",
   "latitude": 42.9625,
   "longitude": -72.9102,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Okemo Mountain",
@@ -2804,7 +3192,8 @@
   "country": "USA",
   "latitude": 43.4053,
   "longitude": -72.7246,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Pico Mountain Resort",
@@ -2812,28 +3201,32 @@
   "country": "USA",
   "latitude": 43.6551,
   "longitude": -72.8406,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Saskadena Six",
   "region": "Vermont",
   "country": "USA",
   "latitude": 43.663,
-  "longitude": -72.5478
+  "longitude": -72.5478,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Ski Quechee",
   "region": "Vermont",
   "country": "USA",
   "latitude": 43.6603,
-  "longitude": -72.4451
+  "longitude": -72.4451,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Smugglers' Notch Resort",
   "region": "Vermont",
   "country": "USA",
   "latitude": 44.573,
-  "longitude": -72.7704
+  "longitude": -72.7704,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Stowe Mountain Resort",
@@ -2841,7 +3234,8 @@
   "country": "USA",
   "latitude": 44.5303,
   "longitude": -72.7881,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Stratton Mountain Resort",
@@ -2849,7 +3243,8 @@
   "country": "USA",
   "latitude": 43.1067,
   "longitude": -72.9091,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Sugarbush Resort",
@@ -2857,42 +3252,48 @@
   "country": "USA",
   "latitude": 44.1482,
   "longitude": -72.9081,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Bryce Resort",
   "region": "Virginia",
   "country": "USA",
   "latitude": 38.8137,
-  "longitude": -78.7667
+  "longitude": -78.7667,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Massanutten Resort",
   "region": "Virginia",
   "country": "USA",
   "latitude": 38.3979,
-  "longitude": -78.7605
+  "longitude": -78.7605,
+  "timeZone": "America/New_York"
  },
  {
   "name": "The Homestead Ski Area",
   "region": "Virginia",
   "country": "USA",
   "latitude": 37.995,
-  "longitude": -79.8194
+  "longitude": -79.8194,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Wintergreen Ski Resort",
   "region": "Virginia",
   "country": "USA",
   "latitude": 37.9178,
-  "longitude": -78.9407
+  "longitude": -78.9407,
+  "timeZone": "America/New_York"
  },
  {
   "name": "49° North Mountain Resort",
   "region": "Washington",
   "country": "USA",
   "latitude": 48.2937,
-  "longitude": -117.5615
+  "longitude": -117.5615,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Alpental (Summit at Snoqualmie)",
@@ -2900,14 +3301,16 @@
   "country": "USA",
   "latitude": 47.4426,
   "longitude": -121.4338,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Bluewood",
   "region": "Washington",
   "country": "USA",
   "latitude": 46.0764,
-  "longitude": -117.8512
+  "longitude": -117.8512,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Crystal Mountain",
@@ -2915,42 +3318,48 @@
   "country": "USA",
   "latitude": 46.9348,
   "longitude": -121.4902,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Loup Loup Ski Bowl",
   "region": "Washington",
   "country": "USA",
   "latitude": 48.3928,
-  "longitude": -119.9174
+  "longitude": -119.9174,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mission Ridge",
   "region": "Washington",
   "country": "USA",
   "latitude": 47.2806,
-  "longitude": -120.4109
+  "longitude": -120.4109,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mt Baker",
   "region": "Washington",
   "country": "USA",
   "latitude": 48.8571,
-  "longitude": -121.6652
+  "longitude": -121.6652,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Mt. Spokane",
   "region": "Washington",
   "country": "USA",
   "latitude": 47.9278,
-  "longitude": -117.1072
+  "longitude": -117.1072,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Sitzmark Ski Hill",
   "region": "Washington",
   "country": "USA",
   "latitude": 48.8634,
-  "longitude": -119.1615
+  "longitude": -119.1615,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Stevens Pass",
@@ -2958,7 +3367,8 @@
   "country": "USA",
   "latitude": 47.7374,
   "longitude": -121.091,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "The Summit at Snoqualmie",
@@ -2966,21 +3376,24 @@
   "country": "USA",
   "latitude": 47.4014,
   "longitude": -121.4132,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "White Pass Ski Area",
   "region": "Washington",
   "country": "USA",
   "latitude": 46.6241,
-  "longitude": -121.3969
+  "longitude": -121.3969,
+  "timeZone": "America/Los_Angeles"
  },
  {
   "name": "Canaan Valley Ski Resort",
   "region": "West Virginia",
   "country": "USA",
   "latitude": 39.0038,
-  "longitude": -79.4352
+  "longitude": -79.4352,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Snowshoe Mountain",
@@ -2988,42 +3401,48 @@
   "country": "USA",
   "latitude": 38.4222,
   "longitude": -79.9933,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Timberline Mountain",
   "region": "West Virginia",
   "country": "USA",
   "latitude": 39.0365,
-  "longitude": -79.3968
+  "longitude": -79.3968,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Winterplace Ski Resort",
   "region": "West Virginia",
   "country": "USA",
   "latitude": 37.5951,
-  "longitude": -81.1193
+  "longitude": -81.1193,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Cascade Mountain",
   "region": "Wisconsin",
   "country": "USA",
   "latitude": 43.5001,
-  "longitude": -89.5173
+  "longitude": -89.5173,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Christie Mountain Ski Area",
   "region": "Wisconsin",
   "country": "USA",
   "latitude": 45.5076,
-  "longitude": -91.3834
+  "longitude": -91.3834,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Devil's Head Ski Area",
   "region": "Wisconsin",
   "country": "USA",
   "latitude": 43.4215,
-  "longitude": -89.6298
+  "longitude": -89.6298,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Granite Peak Ski Area",
@@ -3031,35 +3450,40 @@
   "country": "USA",
   "latitude": 44.9245,
   "longitude": -89.6846,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Mt. La Crosse",
   "region": "Wisconsin",
   "country": "USA",
   "latitude": 43.7459,
-  "longitude": -91.1835
+  "longitude": -91.1835,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Antelope Butte",
   "region": "Wyoming",
   "country": "USA",
   "latitude": 44.6055,
-  "longitude": -107.5124
+  "longitude": -107.5124,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Grand Targhee Resort",
   "region": "Wyoming",
   "country": "USA",
   "latitude": 43.7864,
-  "longitude": -110.9478
+  "longitude": -110.9478,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Hogadon Basin Ski Area",
   "region": "Wyoming",
   "country": "USA",
   "latitude": 42.7471,
-  "longitude": -106.3411
+  "longitude": -106.3411,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Jackson Hole Mountain Resort",
@@ -3067,49 +3491,56 @@
   "country": "USA",
   "latitude": 43.6032,
   "longitude": -110.85,
-  "ikon": true
+  "ikon": true,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Meadowlark Ski Area",
   "region": "Wyoming",
   "country": "USA",
   "latitude": 44.1609,
-  "longitude": -107.2181
+  "longitude": -107.2181,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Pine Creek Ski Area",
   "region": "Wyoming",
   "country": "USA",
   "latitude": 42.103,
-  "longitude": -110.8288
+  "longitude": -110.8288,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Sleeping Giant Winter Sports Area",
   "region": "Wyoming",
   "country": "USA",
   "latitude": 44.4902,
-  "longitude": -109.944
+  "longitude": -109.944,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Snow King Mountain",
   "region": "Wyoming",
   "country": "USA",
   "latitude": 43.4679,
-  "longitude": -110.7586
+  "longitude": -110.7586,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Snowy Range",
   "region": "Wyoming",
   "country": "USA",
   "latitude": 41.3377,
-  "longitude": -106.1802
+  "longitude": -106.1802,
+  "timeZone": "America/Denver"
  },
  {
   "name": "White Pine Resort",
   "region": "Wyoming",
   "country": "USA",
   "latitude": 42.973,
-  "longitude": -109.751
+  "longitude": -109.751,
+  "timeZone": "America/Denver"
  },
  {
   "name": "Paoli Peaks",
@@ -3117,7 +3548,8 @@
   "country": "USA",
   "latitude": 38.5578,
   "longitude": -86.5103,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Indiana/Indianapolis"
  },
  {
   "name": "Mt Brighton",
@@ -3125,7 +3557,8 @@
   "country": "USA",
   "latitude": 42.5397,
   "longitude": -83.8094,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Detroit"
  },
  {
   "name": "Afton Alps",
@@ -3133,7 +3566,8 @@
   "country": "USA",
   "latitude": 44.8538,
   "longitude": -92.7869,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Hidden Valley",
@@ -3141,7 +3575,8 @@
   "country": "USA",
   "latitude": 38.5349,
   "longitude": -90.6544,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Snow Creek",
@@ -3149,7 +3584,8 @@
   "country": "USA",
   "latitude": 39.4654,
   "longitude": -94.9689,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Chicago"
  },
  {
   "name": "Alpine Valley",
@@ -3157,7 +3593,8 @@
   "country": "USA",
   "latitude": 41.5286,
   "longitude": -81.2613,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Boston Mills Ski Resort",
@@ -3165,7 +3602,8 @@
   "country": "USA",
   "latitude": 41.2639,
   "longitude": -81.5654,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Brandywine Ski Resort",
@@ -3173,7 +3611,8 @@
   "country": "USA",
   "latitude": 41.2832,
   "longitude": -81.5559,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Mad River Mountain",
@@ -3181,7 +3620,8 @@
   "country": "USA",
   "latitude": 40.3163,
   "longitude": -83.6764,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/New_York"
  },
  {
   "name": "Wilmot Mountain",
@@ -3189,6 +3629,7 @@
   "country": "USA",
   "latitude": 42.4996,
   "longitude": -88.1894,
-  "epic": true
+  "epic": true,
+  "timeZone": "America/Chicago"
  }
 ]

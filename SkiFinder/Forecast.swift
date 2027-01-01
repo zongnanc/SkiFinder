@@ -15,6 +15,31 @@ struct ForecastDay: Identifiable {
     var id: Date { date }
 }
 
+/// One hour of it, for what falls on the 3D map.
+struct ForecastHour {
+    let start: Date
+    let snowfallCm: Double
+    /// Rain and showers, without the snow.
+    let rainMm: Double
+    let tempC: Double
+    let windKmh: Double
+    let gustKmh: Double
+    let windDirection: Double
+    let weatherCode: Int
+
+    // The forecast's smallest amounts are 0.07 cm of snow and 0.1 mm of rain.
+    var hasSnow: Bool { snowfallCm >= 0.05 }
+    var hasRain: Bool { rainMm >= 0.05 }
+
+    func symbol(isNight: Bool) -> String {
+        switch weatherCode {
+        case 0 where isNight: "moon.stars.fill"
+        case 1 where isNight, 2 where isNight: "cloud.moon.fill"
+        default: WeatherSymbol.name(for: weatherCode)
+        }
+    }
+}
+
 enum ForecastError: LocalizedError {
     case badResponse
     var errorDescription: String? { "The forecast service sent an unexpected reply." }
@@ -85,6 +110,49 @@ enum ForecastService {
             )
         }
     }
+
+    private struct Hours: Decodable {
+        struct Hourly: Decodable {
+            let time: [Double]
+            let snowfall: [Double?]
+            let rain: [Double?]
+            let showers: [Double?]
+            let temperature_2m: [Double?]
+            let wind_speed_10m: [Double?]
+            let wind_gusts_10m: [Double?]
+            let wind_direction_10m: [Double?]
+            let weather_code: [Int?]
+        }
+        let hourly: Hourly
+    }
+
+    /// Hour by hour, for at least the next 24 hours.
+    static func hours(for resort: Resort) async throws -> [ForecastHour] {
+        var components = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
+        components.queryItems = [
+            URLQueryItem(name: "latitude", value: String(resort.latitude)),
+            URLQueryItem(name: "longitude", value: String(resort.longitude)),
+            URLQueryItem(name: "hourly", value: "snowfall,rain,showers,temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code"),
+            URLQueryItem(name: "timeformat", value: "unixtime"),
+            URLQueryItem(name: "forecast_days", value: "3"),
+        ]
+        let (data, response) = try await URLSession.shared.data(from: components.url!)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw ForecastError.badResponse }
+        let h = try JSONDecoder().decode(Hours.self, from: data).hourly
+        // Snow, rain, gusts and the kind of weather are for the hour that ends at each time. The rest is for the time itself.
+        return h.time.indices.dropLast().map { i in
+            ForecastHour(
+                start: Date(timeIntervalSince1970: h.time[i]),
+                snowfallCm: h.snowfall[i + 1] ?? 0,
+                rainMm: (h.rain[i + 1] ?? 0) + (h.showers[i + 1] ?? 0),
+                tempC: h.temperature_2m[i] ?? 0,
+                windKmh: h.wind_speed_10m[i] ?? 0,
+                gustKmh: h.wind_gusts_10m[i + 1] ?? 0,
+                windDirection: h.wind_direction_10m[i] ?? 0,
+                weatherCode: h.weather_code[i + 1] ?? 3
+            )
+        }
+    }
 }
 
 /// Simple snow-quality rating from base depth plus fresh snow.
@@ -110,11 +178,23 @@ enum QualityKey: CaseIterable {
 
     var color: Color {
         switch self {
-        case .powder: Color(red: 0.55, green: 0.25, blue: 0.95)
-        case .good: Color(red: 0.10, green: 0.62, blue: 0.30)
-        case .fair: Color(red: 0.85, green: 0.55, blue: 0.0)
-        case .poor: Color(red: 0.88, green: 0.22, blue: 0.18)
+        case .powder: Self.color((0.55, 0.25, 0.95), onBlack: (0.74, 0.53, 1.0))
+        case .good: Self.color((0.10, 0.62, 0.30), onBlack: (0.25, 0.80, 0.45))
+        case .fair: Self.color((0.85, 0.55, 0.0), onBlack: (1.0, 0.72, 0.20))
+        case .poor: Self.color((0.88, 0.22, 0.18), onBlack: (1.0, 0.45, 0.40))
         }
+    }
+
+    /// Brighter at night, when the iPhone app is black.
+    private static func color(_ day: (Double, Double, Double), onBlack night: (Double, Double, Double)) -> Color {
+        #if os(iOS)
+        Color(UIColor { traits in
+            let c = traits.userInterfaceStyle == .dark ? night : day
+            return UIColor(red: c.0, green: c.1, blue: c.2, alpha: 1)
+        })
+        #else
+        Color(red: day.0, green: day.1, blue: day.2)
+        #endif
     }
 }
 
@@ -249,6 +329,8 @@ final class ForecastStore: ObservableObject {
     @Published private(set) var forecasts: [String: [ForecastDay]] = [:]
     private var inFlight: [String: Task<[ForecastDay]?, Never>] = [:]
     private var fetchedAt: [String: Date] = [:]
+    @Published private var hours: [String: [ForecastHour]] = [:]
+    private var hoursAt: [String: Date] = [:]
 
     func days(for resort: Resort) -> [ForecastDay]? { forecasts[resort.id] }
 
@@ -265,6 +347,19 @@ final class ForecastStore: ObservableObject {
             forecasts[key] = days
             fetchedAt[key] = Date()
         }
+    }
+
+    /// The hour that `time` is in. Nil until the hours are loaded.
+    func hour(for resort: Resort, at time: Date) -> ForecastHour? {
+        hours[resort.id]?.last { $0.start <= time && time < $0.start + 3600 }
+    }
+
+    /// New hours at most every half hour. Without a connection the last ones are good for a day or more.
+    func loadHours(_ resort: Resort) async {
+        if let t = hoursAt[resort.id], Date().timeIntervalSince(t) < 30 * 60 { return }
+        guard let new = try? await ForecastService.hours(for: resort) else { return }
+        hours[resort.id] = new
+        hoursAt[resort.id] = Date()
     }
 }
 

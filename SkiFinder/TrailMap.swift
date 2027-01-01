@@ -12,7 +12,10 @@ struct TrailFeature: Identifiable {
         case park
         case connection
         case lift(String)
+        /// A restaurant, cafe or bar. Has one point.
+        case food(Food)
     }
+    enum Food: String, Codable, CaseIterable { case restaurant, cafe, bar }
 
     let id: Int
     let name: String?
@@ -20,9 +23,12 @@ struct TrailFeature: Identifiable {
     /// True when the points outline an area instead of following a line.
     let isArea: Bool
     let isGladed: Bool
+    /// Lifts run from the bottom to the top.
     let points: [MKMapPoint]
 
     var isLift: Bool { if case .lift = kind { return true } else { return false } }
+    /// A moving belt on the snow that you stand on.
+    var isCarpet: Bool { kind == .lift("magic_carpet") && !isArea }
 
     /// Map points from `p` to this feature. Zero inside an area.
     func distance(to p: MKMapPoint) -> Double {
@@ -44,21 +50,27 @@ struct TrailFeature: Identifiable {
 /// The runs and lifts of one resort, bundled with the app so it works without a signal.
 /// Built by tools/build_maps.py from OpenSkiMap data (ODbL).
 final class TrailMap {
-    let features: [TrailFeature]
+    /// Meters around the runs and lifts that still belong to the resort: half a mile.
+    static let margin = 804.67
+    private(set) var features: [TrailFeature]
+    /// Restaurants, cafes and bars near the runs and lifts. Added by tools/build_food.py.
+    let food: [TrailFeature]
     /// The compass direction that puts the top of the mountain at the top of the screen.
     let bearing: Double
     /// Europe and Japan color their runs differently from North America.
     let convention: String
     /// Terrain heights, for the elevation lines.
-    fileprivate(set) var elevation: TrailElevation?
+    fileprivate(set) var elevation: TrailElevation? { didSet { turnLiftsUphill() } }
 
     private struct File: Decodable {
         struct Run: Decodable { let n: String?; let d: TrailFeature.Difficulty?; let u: String?; let g: Int?; let a: Int?; let p: String }
         struct Lift: Decodable { let n: String?; let t: String; let a: Int?; let p: String }
+        struct Food: Decodable { let n: String?; let t: TrailFeature.Food; let lat: Double; let lon: Double }
         let convention: String?
         let bearing: Double
         let runs: [Run]
         let lifts: [Lift]
+        let food: [Food]?
     }
 
     init(data: Data) throws {
@@ -72,8 +84,24 @@ final class TrailMap {
             all.append(TrailFeature(id: all.count, name: l.n, kind: .lift(l.t), isArea: l.a == 1, isGladed: false, points: Self.decode(l.p)))
         }
         features = all
+        food = (file.food ?? []).enumerated().map { i, f in
+            TrailFeature(id: all.count + i, name: f.n, kind: .food(f.t), isArea: false, isGladed: false,
+                         points: [MKMapPoint(CLLocationCoordinate2D(latitude: f.lat, longitude: f.lon))])
+        }
         bearing = file.bearing
         convention = file.convention ?? "north_america"
+    }
+
+    /// Lifts are normally mapped from the bottom to the top. The terrain shows which ones aren't.
+    private func turnLiftsUphill() {
+        guard let elevation else { return }
+        features = features.map { lift in
+            guard lift.isLift, !lift.isArea, let a = lift.points.first, let b = lift.points.last,
+                  let start = elevation.height(at: a), let end = elevation.height(at: b),
+                  // Almost flat says nothing.
+                  start - end >= max(2, a.distance(to: b) * 0.02) else { return lift }
+            return TrailFeature(id: lift.id, name: lift.name, kind: lift.kind, isArea: false, isGladed: false, points: lift.points.reversed())
+        }
     }
 
     /// The closest run or lift, and how many meters away it is.
@@ -152,6 +180,13 @@ enum TrailMaps {
             $0.name == resort.name
                 && CLLocation(latitude: $0.latitude, longitude: $0.longitude).distance(from: resort.location) < 15_000
         }
+    }
+
+    /// The resort on the list that a map belongs to, so both show the same forecast.
+    static func resort(for entry: Entry) -> Resort {
+        let here = CLLocation(latitude: entry.latitude, longitude: entry.longitude)
+        return ResortStore.load().first { $0.name == entry.name && $0.location.distance(from: here) < 15_000 }
+            ?? Resort(name: entry.name, region: "", country: "", latitude: entry.latitude, longitude: entry.longitude)
     }
 
     /// The resort whose runs and lifts are closest, if any is within `meters`.

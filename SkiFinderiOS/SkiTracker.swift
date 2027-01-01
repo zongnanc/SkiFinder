@@ -20,10 +20,10 @@ final class SkiTracker: NSObject, ObservableObject {
     @Published private(set) var position: CLLocation?
     /// Meters above sea level: the ground where you are, or the GPS height where the map has no terrain.
     @Published private(set) var elevation: Double?
-    /// Where you've been since tracking started.
-    @Published private(set) var trail: [CLLocationCoordinate2D] = []
     /// The run or lift you're on, if one is close enough to tell.
     @Published private(set) var nearby: TrailFeature?
+    /// Riding, on a lift or standing still.
+    @Published private(set) var activity: SkiActivity?
 
     @Published var isOn: Bool = UserDefaults.standard.bool(forKey: "skiTracker") {
         didSet {
@@ -42,6 +42,10 @@ final class SkiTracker: NSObject, ObservableObject {
     private var gate = ResortGate()
     private var isActive = false
     private var askedForPrecise = false
+    private var detector = SkiActivityDetector()
+    private var clock: Task<Void, Never>?
+    /// The last location that counted as a new place.
+    private var place: CLLocation?
 
     override init() {
         super.init()
@@ -52,6 +56,7 @@ final class SkiTracker: NSObject, ObservableObject {
     /// Call when the app comes to the front or leaves it.
     func setActive(_ active: Bool) {
         isActive = active
+        if resort != nil { followClosely() }
         if active { resume() } else if resort == nil { manager.stopUpdatingLocation() }
     }
 
@@ -61,7 +66,6 @@ final class SkiTracker: NSObject, ObservableObject {
         gate = ResortGate()
         askedForPrecise = false
         clearPosition()
-        trail = []
         state = .off
     }
 
@@ -69,6 +73,45 @@ final class SkiTracker: NSObject, ObservableObject {
         position = nil
         elevation = nil
         nearby = nil
+        place = nil
+        clock?.cancel()
+        clock = nil
+        detector = SkiActivityDetector()
+        activity = nil
+    }
+
+    /// Every location while you're looking, to notice lifts and stops quickly. A little less often in your pocket.
+    private func followClosely() {
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        manager.distanceFilter = isActive ? kCLDistanceFilterNone : 5
+    }
+
+    private func watch(_ fix: CLLocation, on entry: TrailMaps.Entry) {
+        detector.add(fix, on: TrailMaps.map(for: entry))
+        if activity != detector.activity { activity = detector.activity; findNearby(fix, on: entry) }
+        guard clock == nil else { return }
+        clock = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(1))
+                guard !Task.isCancelled, let self else { return }
+                self.detector.tick(Date())
+                if self.activity != self.detector.activity { self.activity = self.detector.activity }
+            }
+        }
+    }
+
+    private func findNearby(_ fix: CLLocation, on entry: TrailMaps.Entry) {
+        // A run right beside the lift can be closer than the lift itself.
+        if let lift = detector.ridingLift, lift.name != nil { nearby = lift; return }
+        // Skiing under a lift is not being on it, so then only runs count.
+        let near = TrailMaps.map(for: entry)?.nearest(to: fix.coordinate) { $0.name != nil && !($0.isLift && self.activity == .riding) }
+        nearby = near.flatMap { $0.meters <= max(25, min(fix.horizontalAccuracy, 50)) ? $0.feature : nil }
+    }
+
+    private func show(_ fix: CLLocation, on entry: TrailMaps.Entry) {
+        position = fix
+        elevation = TrailMaps.map(for: entry)?.elevation?.height(at: MKMapPoint(fix.coordinate))
+            ?? (fix.verticalAccuracy > 0 ? fix.altitude : nil)
     }
 
     /// Picks the right mode for the switch, the permission and the last known place.
@@ -112,6 +155,12 @@ final class SkiTracker: NSObject, ObservableObject {
 
     private func handle(_ fix: CLLocation) {
         guard isOn, abs(fix.timestamp.timeIntervalSinceNow) < 30 else { return }
+        if let resort, let place, fix.distance(from: place) < 8, fix.horizontalAccuracy > place.horizontalAccuracy * 0.7 {
+            // Still about the same place: only what you're doing and your speed can be new.
+            watch(fix, on: resort)
+            if let position, fix.distance(from: position) >= 3 || abs(fix.speed - position.speed) > 0.7 { show(fix, on: resort) }
+            return
+        }
         let before = gate.current
         guard gate.update(fix.coordinate, accuracy: fix.horizontalAccuracy) else { return }
         guard let now = gate.current else {
@@ -122,22 +171,14 @@ final class SkiTracker: NSObject, ObservableObject {
         if resort != now { state = .tracking(now) }
         if before == nil {
             // Arrived. Follow closely, also with the phone in a pocket.
-            trail = []
-            manager.desiredAccuracy = kCLLocationAccuracyBest
-            manager.distanceFilter = 8
+            followClosely()
             manager.allowsBackgroundLocationUpdates = true
             manager.showsBackgroundLocationIndicator = true
         }
-        position = fix
-        elevation = TrailMaps.map(for: now)?.elevation?.height(at: MKMapPoint(fix.coordinate))
-            ?? (fix.verticalAccuracy > 0 ? fix.altitude : nil)
-        if fix.horizontalAccuracy <= 50 {
-            trail.append(fix.coordinate)
-            // A long day is roughly 10,000 points. Thin out the older ones beyond that.
-            if trail.count > 12_000 { trail = trail.enumerated().filter { $0.offset % 2 == 0 }.map(\.element) }
-        }
-        let near = TrailMaps.map(for: now)?.nearest(to: fix.coordinate) { $0.name != nil }
-        nearby = near.flatMap { $0.meters <= max(25, min(fix.horizontalAccuracy, 50)) ? $0.feature : nil }
+        place = fix
+        watch(fix, on: now)
+        show(fix, on: now)
+        findNearby(fix, on: now)
     }
 }
 

@@ -20,16 +20,50 @@ struct TrailMapLegend: View {
                     Text("Elevation, every \(unit.height(value: unit.contourInterval))").font(.callout)
                 }
             }
-            Text("Runs and lifts are drawn by OpenStreetMap volunteers. The map doesn't know about closures or hazards, so follow the resort's signs and ski patrol.")
+            if !map.food.isEmpty {
+                HStack(spacing: 8) {
+                    Image(platform: FoodLabel.image)
+                    Text("Restaurant, café or bar").font(.callout)
+                }
+            }
+            Text("Runs, lifts and places to eat are drawn by OpenStreetMap volunteers. The map doesn't know about opening hours, closures or hazards, so follow the resort's signs and ski patrol.")
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Link("© OpenStreetMap contributors, via OpenSkiMap", destination: URL(string: "https://openskimap.org")!)
-                .font(.caption)
-            Link("Terrain heights: Mapzen Terrain Tiles and its sources", destination: URL(string: "https://github.com/tilezen/joerd/blob/master/docs/attribution.md")!)
-                .font(.caption)
+            CreditLink("© OpenStreetMap contributors, via OpenSkiMap", "https://openskimap.org")
+            CreditLink("Terrain heights: Mapzen Terrain Tiles and its sources", "https://github.com/tilezen/joerd/blob/master/docs/attribution.md")
         }
         .padding()
         .frame(width: 290)
+    }
+}
+
+private extension Image {
+    init(platform image: PlatformImage) {
+        #if os(macOS)
+        self.init(nsImage: image)
+        #else
+        self.init(uiImage: image)
+        #endif
+    }
+}
+
+/// Where data comes from, small and tappable.
+struct CreditLink: View {
+    let title: String
+    let address: String
+
+    init(_ title: String, _ address: String) {
+        self.title = title
+        self.address = address
+    }
+
+    var body: some View {
+        if let url = URL(string: address) {
+            Link(destination: url) {
+                Text(title).font(.caption).foregroundStyle(Color.accentColor)
+                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }
 
@@ -49,7 +83,9 @@ struct TrailFeatureLabel: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(feature.title).font(.headline)
                 Text(feature.subtitle(convention: convention)).font(.caption).foregroundStyle(.secondary)
-                if let range = elevation?.range(of: feature) {
+                if let range = elevation?.range(of: feature), feature.points.count == 1 {
+                    Text("Elevation \(unit.height(meters: range.lowerBound))").font(.caption.monospacedDigit())
+                } else if let range = elevation?.range(of: feature) {
                     let top = Int(unit.heightValue(range.upperBound).rounded()), base = Int(unit.heightValue(range.lowerBound).rounded())
                     Text("Top \(unit.height(value: top)) · Bottom \(unit.height(value: base))").font(.caption.monospacedDigit())
                     Text("\(unit.height(value: top - base)) \(feature.isLift ? "rise" : "drop")").font(.caption.monospacedDigit())

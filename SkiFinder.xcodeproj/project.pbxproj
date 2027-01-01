@@ -49,6 +49,27 @@
 		A10000000000000000000111 /* ResortMaps in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000211 /* ResortMaps */; };
 		B10000000000000000000111 /* ResortMaps in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000211 /* ResortMaps */; };
 		B10000000000000000000112 /* SkiTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000212 /* SkiTracker.swift */; };
+		B10000000000000000000150 /* Friends.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000250 /* Friends.swift */; };
+		B10000000000000000000151 /* CloudFriends.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000251 /* CloudFriends.swift */; };
+		B10000000000000000000152 /* FriendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000252 /* FriendsView.swift */; };
+		F00000000000000000000152 /* FoldingResortList.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000252 /* FoldingResortList.swift */; };
+		F00000000000000000000153 /* TrackerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000253 /* TrackerView.swift */; };
+		F00000000000000000000154 /* ProfilePhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000254 /* ProfilePhoto.swift */; };
+		F00000000000000000000155 /* SkiActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000255 /* SkiActivity.swift */; };
+		F00000000000000000000156 /* SkierMarkerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000256 /* SkierMarkerView.swift */; };
+		F00000000000000000000157 /* SkierPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000257 /* SkierPlan.swift */; };
+		F00000000000000000000159 /* InfoButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000259 /* InfoButton.swift */; };
+		F00000000000000000000160 /* MapInk.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000260 /* MapInk.swift */; };
+		F00000000000000000000163 /* MountainMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000263 /* MountainMap.swift */; };
+		F00000000000000000000164 /* Forest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000264 /* Forest.swift */; };
+		F00000000000000000000165 /* Chairs.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000265 /* Chairs.swift */; };
+		F00000000000000000000166 /* Lodges.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000266 /* Lodges.swift */; };
+		F00000000000000000000167 /* Carpets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000267 /* Carpets.swift */; };
+		F00000000000000000000168 /* SkierModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000268 /* SkierModel.swift */; };
+		F00000000000000000000169 /* Snowfall.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000269 /* Snowfall.swift */; };
+		F00000000000000000000170 /* NightLights.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000270 /* NightLights.swift */; };
+		F00000000000000000000162 /* Mountain.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000262 /* Mountain.swift */; };
+		F00000000000000000000161 /* Glide.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000261 /* Glide.swift */; };
 		B10000000000000000000113 /* PhoneTrailMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000213 /* PhoneTrailMapView.swift */; };
 /* End PBXBuildFile section */
 
@@ -124,6 +145,27 @@
 		A10000000000000000000210 /* MacTrailMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacTrailMapView.swift; sourceTree = "<group>"; };
 		A10000000000000000000211 /* ResortMaps */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ResortMaps; sourceTree = "<group>"; };
 		B10000000000000000000212 /* SkiTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkiTracker.swift; sourceTree = "<group>"; };
+		B10000000000000000000250 /* Friends.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Friends.swift; sourceTree = "<group>"; };
+		B10000000000000000000251 /* CloudFriends.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudFriends.swift; sourceTree = "<group>"; };
+		B10000000000000000000252 /* FriendsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FriendsView.swift; sourceTree = "<group>"; };
+		F00000000000000000000252 /* FoldingResortList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldingResortList.swift; sourceTree = "<group>"; };
+		F00000000000000000000253 /* TrackerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerView.swift; sourceTree = "<group>"; };
+		F00000000000000000000254 /* ProfilePhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePhoto.swift; sourceTree = "<group>"; };
+		F00000000000000000000255 /* SkiActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkiActivity.swift; sourceTree = "<group>"; };
+		F00000000000000000000256 /* SkierMarkerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkierMarkerView.swift; sourceTree = "<group>"; };
+		F00000000000000000000257 /* SkierPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkierPlan.swift; sourceTree = "<group>"; };
+		F00000000000000000000259 /* InfoButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoButton.swift; sourceTree = "<group>"; };
+		F00000000000000000000260 /* MapInk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapInk.swift; sourceTree = "<group>"; };
+		F00000000000000000000263 /* MountainMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MountainMap.swift; sourceTree = "<group>"; };
+		F00000000000000000000264 /* Forest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Forest.swift; sourceTree = "<group>"; };
+		F00000000000000000000265 /* Chairs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chairs.swift; sourceTree = "<group>"; };
+		F00000000000000000000266 /* Lodges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lodges.swift; sourceTree = "<group>"; };
+		F00000000000000000000267 /* Carpets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Carpets.swift; sourceTree = "<group>"; };
+		F00000000000000000000268 /* SkierModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkierModel.swift; sourceTree = "<group>"; };
+		F00000000000000000000269 /* Snowfall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snowfall.swift; sourceTree = "<group>"; };
+		F00000000000000000000270 /* NightLights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightLights.swift; sourceTree = "<group>"; };
+		F00000000000000000000262 /* Mountain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mountain.swift; sourceTree = "<group>"; };
+		F00000000000000000000261 /* Glide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glide.swift; sourceTree = "<group>"; };
 		B10000000000000000000213 /* PhoneTrailMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneTrailMapView.swift; sourceTree = "<group>"; };
 		B10000000000000000000214 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -215,6 +257,27 @@
 				B10000000000000000000214 /* Info.plist */,
 				B10000000000000000000213 /* PhoneTrailMapView.swift */,
 				B10000000000000000000212 /* SkiTracker.swift */,
+				B10000000000000000000250 /* Friends.swift */,
+				B10000000000000000000251 /* CloudFriends.swift */,
+				B10000000000000000000252 /* FriendsView.swift */,
+				F00000000000000000000252 /* FoldingResortList.swift */,
+				F00000000000000000000253 /* TrackerView.swift */,
+				F00000000000000000000254 /* ProfilePhoto.swift */,
+				F00000000000000000000255 /* SkiActivity.swift */,
+				F00000000000000000000256 /* SkierMarkerView.swift */,
+				F00000000000000000000257 /* SkierPlan.swift */,
+				F00000000000000000000259 /* InfoButton.swift */,
+				F00000000000000000000260 /* MapInk.swift */,
+				F00000000000000000000263 /* MountainMap.swift */,
+				F00000000000000000000264 /* Forest.swift */,
+				F00000000000000000000265 /* Chairs.swift */,
+				F00000000000000000000266 /* Lodges.swift */,
+				F00000000000000000000267 /* Carpets.swift */,
+				F00000000000000000000268 /* SkierModel.swift */,
+				F00000000000000000000269 /* Snowfall.swift */,
+				F00000000000000000000270 /* NightLights.swift */,
+				F00000000000000000000262 /* Mountain.swift */,
+				F00000000000000000000261 /* Glide.swift */,
 			);
 			path = SkiFinderiOS;
 			sourceTree = "<group>";
@@ -426,6 +489,27 @@
 				B10000000000000000000103 /* PhoneForecastView.swift in Sources */,
 				B10000000000000000000113 /* PhoneTrailMapView.swift in Sources */,
 				B10000000000000000000112 /* SkiTracker.swift in Sources */,
+				B10000000000000000000150 /* Friends.swift in Sources */,
+				B10000000000000000000151 /* CloudFriends.swift in Sources */,
+				B10000000000000000000152 /* FriendsView.swift in Sources */,
+				F00000000000000000000152 /* FoldingResortList.swift in Sources */,
+				F00000000000000000000153 /* TrackerView.swift in Sources */,
+				F00000000000000000000154 /* ProfilePhoto.swift in Sources */,
+				F00000000000000000000155 /* SkiActivity.swift in Sources */,
+				F00000000000000000000156 /* SkierMarkerView.swift in Sources */,
+				F00000000000000000000157 /* SkierPlan.swift in Sources */,
+				F00000000000000000000159 /* InfoButton.swift in Sources */,
+				F00000000000000000000160 /* MapInk.swift in Sources */,
+				F00000000000000000000163 /* MountainMap.swift in Sources */,
+				F00000000000000000000164 /* Forest.swift in Sources */,
+				F00000000000000000000165 /* Chairs.swift in Sources */,
+				F00000000000000000000166 /* Lodges.swift in Sources */,
+				F00000000000000000000167 /* Carpets.swift in Sources */,
+				F00000000000000000000168 /* SkierModel.swift in Sources */,
+				F00000000000000000000169 /* Snowfall.swift in Sources */,
+				F00000000000000000000170 /* NightLights.swift in Sources */,
+				F00000000000000000000162 /* Mountain.swift in Sources */,
+				F00000000000000000000161 /* Glide.swift in Sources */,
 				B1000000000000000000010F /* TrailMapLegend.swift in Sources */,
 				B10000000000000000000140 /* TrailElevation.swift in Sources */,
 				B1000000000000000000010E /* TrailMapCanvas.swift in Sources */,
@@ -524,7 +608,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -552,7 +636,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -576,14 +660,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SkiFinderiOS/SkiFinderiOS.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = P64NQV5Q7M;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkiFinderiOS/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkiFinder uses your location to list the ski resorts closest to you and, when you turn on the ski tracker at a resort, to mark where you are on the trail map.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkiFinder uses your location to list the ski resorts closest to you and, when you turn on the ski tracker at a resort, to mark where you are on the resort map.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -609,14 +694,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SkiFinderiOS/SkiFinderiOS.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = P64NQV5Q7M;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkiFinderiOS/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkiFinder uses your location to list the ski resorts closest to you and, when you turn on the ski tracker at a resort, to mark where you are on the trail map.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkiFinder uses your location to list the ski resorts closest to you and, when you turn on the ski tracker at a resort, to mark where you are on the resort map.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -643,7 +729,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = P64NQV5Q7M;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
@@ -673,7 +759,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = P64NQV5Q7M;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = SkiFinder;
@@ -702,7 +788,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = P64NQV5Q7M;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkiFinderWidget/Info.plist;
@@ -730,7 +816,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = P64NQV5Q7M;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkiFinderWidget/Info.plist;

@@ -15,7 +15,7 @@ struct SkiFinderApp: App {
         .windowResizability(.contentMinSize)
 
         // One trail map window per resort.
-        WindowGroup("Trail Map", id: "trailMap", for: Resort.self) { $resort in
+        WindowGroup("Resort Map", id: "trailMap", for: Resort.self) { $resort in
             if let resort {
                 MacTrailMapView(resort: resort).frame(minWidth: 560, minHeight: 420)
             }

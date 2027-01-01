@@ -256,8 +256,8 @@ struct ResortRow: View {
             }
             .buttonStyle(.borderless)
             .disabled(TrailMaps.entry(for: resort) == nil)
-            .help("Trail map with runs and lifts")
-            .accessibilityLabel("Trail map")
+            .help("Resort map with runs and lifts")
+            .accessibilityLabel("Resort map")
             MapButton(resort: resort)
         }
         .padding(.vertical, 4)
